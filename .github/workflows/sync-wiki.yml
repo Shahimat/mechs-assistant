@@ -28,10 +28,13 @@ jobs:
       - name: Sync wiki
         run: npm run sync:wiki
 
+      - name: Rebuild merged data
+        run: npm run build:data
+
       - name: Sanity-check vs калькулятора
         run: |
           calc_count=$(curl -sSL https://new.mechs.su/cms/wp-content/uploads/mechsearth/calc/mechs.txt | wc -l)
-          our_count=$(python3 -c "import json; print(len(json.load(open('data/robots.json'))))")
+          our_count=$(python3 -c "import json; print(len(json.load(open('packages/shared/data/robots.json'))))")
           echo "калькулятор: $((calc_count - 1)) мехов"
           echo "у нас:       $our_count мехов"
           echo "SANITY_CALC=$((calc_count - 1))" >> $GITHUB_ENV
@@ -49,9 +52,10 @@ jobs:
             - калькулятор `mechs.txt`: ${{ env.SANITY_CALC }} мехов
             - наш парсер: ${{ env.SANITY_OURS }} мехов
 
-            Проверить diff по `data/robots.json`, `data/icons/mechs/`.
+            Проверить diff по `packages/shared/data/robots.json`, `packages/shared/data/icons/mechs/`, `packages/shared/src/generated/`.
             Если сильное расхождение с калькулятором — не мержить, чинить парсер.
           commit-message: 'sync: wiki data update'
           add-paths: |
-            data/robots.json
-            data/icons/**
+            packages/shared/data/robots.json
+            packages/shared/data/icons/**
+            packages/shared/src/generated/**

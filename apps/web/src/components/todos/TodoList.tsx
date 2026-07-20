@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { Alert, Button, CircularProgress, Typography } from '@mui/material';
 import { OpenInNew } from '@mui/icons-material';
 import { useTodosStore } from '@/stores/todos/store';
-import { TODO_PRIORITIES, type Todo, type TodoPriority } from '@/types/todo';
+import { TODO_PRIORITIES, type Todo, type TodoPriority } from '@mechs/shared';
 import { TODO_SHEET_URL } from '@/config/links';
 import { TodoCard } from './TodoCard';
 import { Page, Header, Section, SectionTitle, CardList } from './TodoList.styles';

@@ -1,7 +1,7 @@
 id: parser--wiki
 kind: entity
 namespace: catalog
-version: "0.x"
+version: '0.x'
 
 description: |
   Универсальный долгоживущий js/ts-скрипт для парсинга вики
@@ -18,8 +18,9 @@ description: |
     3. Извлекает данные по CSS/XPath-селекторам (описание правил — в
        конфиге на каждый каталог).
     4. Скачивает иконки, если ссылки на них есть на странице.
-    5. Пишет JSON-файлы и иконки прямо в основной репо:
-       `data/<catalog>.json` и `data/icons/<catalog>/<key>.<ext>`.
+    5. Пишет JSON-файлы и иконки в data-слой пакета `@mechs/shared`:
+       `packages/shared/data/<catalog>.json` и
+       `packages/shared/data/icons/<catalog>/<key>.<ext>`.
     6. Коммитит изменения от имени sync-бота.
 
   **Что НЕ делает:**
@@ -33,16 +34,17 @@ description: |
   **Запуск.** Локально автором (для отладки) или в GitHub Actions
   workflow `sync-and-deploy.yml` (по нажатию кнопки `workflow_dispatch`
   тем, у кого есть write-доступ к репо). Не в runtime приложения —
-  фронт остаётся статикой, читает уже закоммиченные `data/`.
+  фронт остаётся статикой, читает уже закоммиченные generated-модули
+  `@mechs/shared` (`packages/shared/src/generated/`).
 
   Shell-entity MVP1: сам скрипт и конфиг появятся в фазе feat пилот-
   цепочки. Первый прогон — только для `data--robots-catalog` (мехи).
   Далее конфиг расширяется на остальные 10 каталогов.
 
 source_files:
-  script: scripts/parser-wiki/           # директория появится в фазе feat
-  config: scripts/parser-wiki/config.ts  # конфиг каталогов
-  output_data: data/                     # JSON и иконки в основном репо
+  script: scripts/parser-wiki/ # директория появится в фазе feat
+  config: scripts/parser-wiki/config.ts # конфиг каталогов
+  output_data: packages/shared/data/ # parsed JSON и иконки в data-слое @mechs/shared
 
 wiki_source_map:
   # Соответствие каталог → page_id-ы вики. Полный источник правды по

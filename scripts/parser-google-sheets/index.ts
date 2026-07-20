@@ -70,7 +70,7 @@ interface TodoRow {
  *      (batch update колонки A), чтобы редактор видел дату в родной среде.
  */
 async function syncTodoSheet(sheets: ReturnType<typeof google.sheets>): Promise<void> {
-  console.log(`syncing sheet: ${TODO_SHEET_NAME} → data/overrides/todos.yml`);
+  console.log(`syncing sheet: ${TODO_SHEET_NAME} → packages/shared/data/overrides/todos.yml`);
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: SPREADSHEET_ID,
     range: `${TODO_SHEET_NAME}!A:E`,
@@ -78,7 +78,7 @@ async function syncTodoSheet(sheets: ReturnType<typeof google.sheets>): Promise<
   const rows = (res.data.values ?? []) as string[][];
   if (rows.length <= 2) {
     await writeTodos([]);
-    console.log(`  → data/overrides/todos.yml (0 записей)`);
+    console.log(`  → packages/shared/data/overrides/todos.yml (0 записей)`);
     return;
   }
 
@@ -132,7 +132,7 @@ async function syncTodoSheet(sheets: ReturnType<typeof google.sheets>): Promise<
   }
 
   await writeTodos(todos);
-  console.log(`  → data/overrides/todos.yml (${todos.length} записей)`);
+  console.log(`  → packages/shared/data/overrides/todos.yml (${todos.length} записей)`);
 }
 
 async function writeTodos(todos: TodoRow[]): Promise<void> {

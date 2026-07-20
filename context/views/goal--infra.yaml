@@ -25,7 +25,7 @@ tasks:
     - 'программный бэкап Google Sheets → отдельный GitHub Actions workflow, дампы в backups/gsheets/YYYY-MM-DD.json → фаза feat → возникает по факту инцидента или роста числа редакторов'
     - 'решить судьбу @tanstack/react-query — либо начать использовать, либо убрать → нет'
     - 'react-window числится в deps, но не используется — решить (убрать / использовать) → нет'
-    - 'рассмотреть Git LFS при росте размера иконок в data/icons/ выше 100 MB → нет'
+    - 'рассмотреть Git LFS при росте размера иконок в packages/shared/data/icons/ выше 100 MB → нет'
     - 'включить сплит-чанки / lazy-import — main-бандл ~1.5 MiB после подключения всех каталогов + blueprints иконок (варнинг rspack при production build) → фаза perf → нет (заведено по факту 2026-07-14, не блокирует)'
     - 'scripts/parser-wiki/index.ts:287 — @typescript-eslint/no-explicit-any (осталось от старого коммита d48ed8a, не блокирует CI) → фаза chore → нет'
 

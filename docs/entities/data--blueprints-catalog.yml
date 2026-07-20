@@ -7,8 +7,10 @@ description: |
   Каталог чертежей — крафт с нуля через рецепт (ингредиенты →
   производимый предмет). Десятый и финальный каталог MVP1.
 
-  В zustand-стор импортируется merged JSON (`@build/data/blueprints.json`)
-  — массив объектов `Blueprint`. Merged JSON собирается build-time
+  В zustand-стор импортируется типизированный const `blueprintsData:
+  readonly Blueprint[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/blueprints.ts`) — массив объектов
+  `Blueprint` без каста. Generated-модуль эмитится build-time
   скриптом `scripts/build-data`.
 
   Первичный источник — **9 подстраниц** вики (корневая 3034 «Чертежи»
@@ -53,17 +55,17 @@ description: |
     - `bondsCost?: number` — «Боны: N»
     - `reglsCost?: number` — «Реглы: N» (если встретится)
 
-  Overlay `data/overrides/blueprints.yml` синкается из Google Sheets
+  Overlay `packages/shared/data/overrides/blueprints.yml` синкается из Google Sheets
   (лист `blueprints`) через `parser--google-sheets`. Схема — TS-типы
-  в `apps/web/src/types/blueprint.ts`.
+  в `packages/shared/src/types/blueprint.ts`.
 
 source_files:
-  parsed: data/blueprints.json
-  overlay: data/overrides/blueprints.yml
-  merged: .build/data/blueprints.json # build-time
+  parsed: packages/shared/data/blueprints.json
+  overlay: packages/shared/data/overrides/blueprints.yml
+  generated: packages/shared/src/generated/blueprints.ts # committed, as const satisfies readonly Blueprint[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/blueprints.ts
-  types: apps/web/src/types/blueprint.ts
+  types: packages/shared/src/types/blueprint.ts
 
 wiki_source:
   root_page_id: 3034 # оглавление (бесполезное)
@@ -102,7 +104,7 @@ schema:
     - reglsCost # «Реглы: N»
     - sellPrice # { bonds?, regls? } — цена продажи чертежа
     - description
-    - iconPath # data/icons/blueprints/<key>.webp
+    - iconPath # packages/shared/data/icons/blueprints/<key>.webp
     - wikiUrl
   ingredient_shape:
     - key # translit от data-description ингредиента

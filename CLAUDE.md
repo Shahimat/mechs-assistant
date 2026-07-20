@@ -73,9 +73,15 @@ npm workspaces `["apps/*", "packages/*"]`, единый корневой
   Здесь живут все namespace-ы каталогов (см. ниже).
 - `apps/cop/` — десктоп-клиент клана (Tauri, COP; dev-порт 1420). Rust —
   `apps/cop/src-tauri/`, phash-индекс — `apps/cop/src/generated/`.
-- `packages/shared/` — скаффолд общего слоя (`@mechs/shared`).
-- `scripts/`, `data/`, `assets/raw/` — общие, остаются в **корне** репо
-  (единый вход data-pipeline; не переезжали в apps/).
+- `packages/shared/` — общий слой (`@mechs/shared`), **владелец data-слоя**:
+  `packages/shared/data/` — source (parsed `*.json` + `overrides/*.yml` +
+  `icons/`); `packages/shared/src/types/` — рукописные типы каталогов;
+  `packages/shared/src/generated/` — коммиченный merged-слой (TS-модули
+  `as const satisfies`, эмитит `build:data`). Оба приложения потребляют
+  данные и типы через `@mechs/shared`. См. convention `monorepo-shared-config`.
+- `scripts/`, `assets/raw/` — общие, остаются в **корне** репо (единый
+  вход data-pipeline; не переезжали в apps/). `data/` переехал в
+  `packages/shared/data/`.
 
 ## Namespace-ы проекта
 
@@ -113,21 +119,27 @@ SPA — под `apps/web/src/`:
 - `apps/web/src/utils/crossCatalogLookup.ts` — единый lookup name/iconPath/subtype по (catalog, key) + `lookupBlueprintKeyByName(name)` для секции «Крафт».
 - `apps/web/src/utils/catalogPath.ts` — `catalogPathFor(catalog, key)` → URL `/catalogs/<slug>-catalog?open=<key>`; equipment → resolve subtype в 7 UI-подкаталогов.
 - `apps/web/src/utils/icons.ts` — `resolveIconUrl(iconPath)` для сборки URL иконки.
-- `apps/web/src/types/{common,robot,weapon,equipment,ammo,item,ore,loot,component,skill,blueprint}.ts` — Price/OverlayMeta/Transform + типы каталогов.
+- Типы каталогов и сами данные web получает из `@mechs/shared` (перенесены из `apps/web/src/types/`, см. ниже); сторы и `crossCatalogLookup.ts` импортируют оттуда.
+
+Общий слой (`packages/shared/`, `@mechs/shared`):
+
+- `packages/shared/data/*.json` (parsed) + `packages/shared/data/overrides/*.yml` (overlay) + `packages/shared/data/icons/` — источники данных.
+- `packages/shared/src/types/{common,robot,weapon,equipment,ammo,item,ore,loot,component,skill,blueprint}.ts` — Price/OverlayMeta/Transform + типы каталогов (рукописные, единственный контракт формы merged-данных).
+- `packages/shared/src/generated/*.ts` — коммиченный merged-слой: `build:data` эмитит `export const <slug> = [...] as const satisfies readonly T[]`; `tsc` пакета shared роняет сборку при рассинхроне данных и типа (валидация строго build-time, без рантайм-валидаторов).
+- `packages/shared/src/index.ts` — ре-экспорт типов и данных наружу.
 
 Общие (корень репо):
 
-- `data/*.json` (parsed) + `data/overrides/*.yml` (overlay) — источники данных.
 - `assets/raw/blueprint.png` — фон-«планшет» для композита иконок чертежей.
 - `scripts/catalogs.config.ts` — единый конфиг каталогов (пути, лист Sheets, папки иконок, опциональный `iconBackgroundPath`).
-- `scripts/build-data/index.ts` — build-time merger: overlay-merge + двухпроходной cross-catalog resolve `catalog` в blueprints.ingredients / producesCatalog / transformsFrom.ingredients.
+- `scripts/build-data/index.ts` — build-time merger: overlay-merge + двухпроходной cross-catalog resolve `catalog` в blueprints.ingredients / producesCatalog / transformsFrom.ingredients; эмитит TS-модули `as const satisfies` в `packages/shared/src/generated/`.
 - `scripts/parser-wiki/` — lib/ (общая инфра, включая `composeWithBackground` для наложения продукта на background) + resolvers/*.ts (10 резолверов) + диспетчер index.ts.
 - `scripts/parser-google-sheets/index.ts` — синк overlay из Sheets.
 - `scripts/setup-sheets-columns/` — идемпотентная настройка колонок 10 листов (columns.ts + index.ts).
 
 ## Импорты в apps/*/src/
 
-- Алиасы SPA: `@/` → `apps/web/src/`, `@build/` → корневой `.build/`, `@img/` → `apps/web/assets/images/`, `@raw/` → корневой `assets/raw/`. Конфиг — `apps/web/rspack.config.js` (`resolve.alias`) + `apps/web/tsconfig.json` (`paths`).
+- Алиасы SPA: `@/` → `apps/web/src/`, `@img/` → `apps/web/assets/images/`, `@raw/` → корневой `assets/raw/`. Конфиг — `apps/web/rspack.config.js` (`resolve.alias`) + `apps/web/tsconfig.json` (`paths`). Данные и типы каталогов — через workspace-пакет `@mechs/shared` (не alias; прежний `@build/` → корневой `.build/` убран вместе с выносом data-слоя в shared).
 - Алиасы COP: `@/` → `apps/cop/src/`, `@img/` → `apps/cop/assets/images/`. Конфиг — `apps/cop/rspack.config.js` (`resolve.alias`) + `apps/cop/tsconfig.json` (`paths`).
 - **Относительные импорты `../` в `apps/*/src/**/*.{ts,tsx}` запрещены** правилом
   `no-restricted-imports` в `eslint.config.js` (и для web, и для COP). Соседние

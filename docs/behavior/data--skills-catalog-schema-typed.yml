@@ -5,18 +5,22 @@ entities: [data--skills-catalog]
 title: Каждая запись в skills.json соответствует типу Skill (TS strict)
 
 scenarios:
-  - given: 'TypeScript strict включён (`strict: true`) и `resolveJsonModule: true`'
-    when: файл `store.ts` импортирует `skillsData` из `@build/data/skills.json`
-      и приводит его к `Skill[]`
+  - given: 'TypeScript strict включён (`strict: true`)'
+    when: файл `store.ts` импортирует типизированный const `skillsData:
+      readonly Skill[]` из `@mechs/shared` (без каста)
     then: |
-      сборка проходит без ошибок типа, `Skill`-типы из `apps/web/src/types/skill.ts`
+      сборка проходит без ошибок типа, `Skill`-типы из `packages/shared/src/types/skill.ts`
       применимы ко всем 12 записям.
 
-  - given: в JSON появилась запись без `kind` или `affects`
+  - given: в generated-данных появилась запись без `kind` или `affects`
     when: разработчик пытается собрать проект (`npm run build`)
     then: |
-      сборка/typecheck должны падать. Оговорка про runtime-валидацию та же,
-      что для всех data-каталогов (assert `as Skill[]`, не zod).
+      сборка/typecheck падает. Generated-модуль
+      `packages/shared/src/generated/skills.ts` объявлен `as const satisfies
+      readonly Skill[]`, поэтому `tsc -p packages/shared/tsconfig.json
+      --noEmit` — настоящий build-time gate: рассинхрон данных и типа
+      роняет сборку (не runtime-валидация, но реальная compile-time
+      проверка, а не assert).
 
   - given: "у записи с `kind: 'ability'` заполнен `perStatPercent: number`"
     when: TS-компиляция проверяет типы
@@ -25,6 +29,6 @@ scenarios:
       `kind: 'skill'` — без него, проходят typecheck.
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Проверено: `npm run build` и `tsc --noEmit` проходят без ошибок типа. `Skill`/`SkillKind` описаны в `apps/web/src/types/skill.ts`. Все 12 записей содержат `key`/`name`/`kind`/`description`/`affects`. У 7 ability заполнен `perStatPercent` (5 skill — без него, `perStatPercent?: number` опциональное). Оговорка про runtime-валидацию та же, что для всех data-каталогов.
+  Data-слой переехал в `@mechs/shared`: generated-модуль `packages/shared/src/generated/skills.ts` объявлен `as const satisfies readonly Skill[]` — реальный build-time gate (`tsc -p packages/shared/tsconfig.json --noEmit` падает при дрейфе; не runtime-валидация). `Skill`/`SkillKind` описаны в `packages/shared/src/types/skill.ts`. Все 12 записей содержат `key`/`name`/`kind`/`description`/`affects`. У 7 ability заполнен `perStatPercent` (5 skill — без него, `perStatPercent?: number` опциональное). Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

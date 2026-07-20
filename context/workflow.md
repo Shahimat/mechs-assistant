@@ -132,7 +132,7 @@ convention `changelog`), запись в журнал появляется в э
 1. **Не пересказывать цели дословно.**
 2. Читать оба источника задач (см. convention `todo-split`): структуру
    целей (`context/views/goals.yaml` + релевантные `goal--<key>.yaml`,
-   dev/internal) и `data/overrides/todos.yml` (product-facing из Sheets).
+   dev/internal) и `packages/shared/data/overrides/todos.yml` (product-facing из Sheets).
 3. Выдать 3–5 задач в формате: `→ действие → пояснение одной строкой`.
    Пометить, откуда пункт (dev или public), если это неочевидно.
 4. Добавить блок «блокеры».

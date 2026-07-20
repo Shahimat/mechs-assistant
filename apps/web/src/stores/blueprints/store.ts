@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Blueprint } from '@/types/blueprint';
-import blueprintsData from '@build/data/blueprints.json';
+import { blueprints as blueprintsData, type Blueprint } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface BlueprintsState {
-  blueprints: Blueprint[];
+  blueprints: readonly Blueprint[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -35,7 +34,7 @@ export const useBlueprintsStore = create<BlueprintsState>()(
           set({ isLoading: true, error: null });
           try {
             set({
-              blueprints: blueprintsData as Blueprint[],
+              blueprints: blueprintsData,
               isLoading: false,
               error: null,
             });

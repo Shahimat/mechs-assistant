@@ -8,7 +8,9 @@ scenarios:
   - given: пользователь открыл `/todo`, стор пуст
     when: срабатывает `initializeTodos` через useEffect
     then: |
-      состояние `todos` заполнено массивом из `@build/data/todos.json`,
+      состояние `todos` заполнено типизированным const
+      `todosData: readonly Todo[]` из generated-модуля
+      `packages/shared/src/generated/todos.ts` (импорт из `@mechs/shared`),
       `isLoading` = false, `error` = null.
 
   - given: JSON распарсен, но массив пустой
@@ -22,9 +24,15 @@ scenarios:
       `isLoading = false`, `error` = текст, view показывает error state.
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Стор `apps/web/src/stores/todos/store.ts` создан по паттерну items (без
-  IndexedDB — нет favorites/DnD), читает `@build/data/todos.json`.
-  Прогон `sync:sheets` + `build:data` — успешен (0 записей на
-  момент проверки: лист `todo` пуст, ждёт наполнения редакторами).
+  Data-слой переехал в `@mechs/shared`: стор
+  `apps/web/src/stores/todos/store.ts` создан по паттерну items (без
+  IndexedDB — нет favorites/DnD), импортирует типизированный const
+  `todosData: readonly Todo[]` из generated-модуля
+  `packages/shared/src/generated/todos.ts` (`as const satisfies readonly
+  Todo[]`, без каста). Прогон `sync:sheets` + `build:data` — успешен
+  (4 записи на момент проверки). Ре-верифицировано этой сессией зелёными
+  `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p
+  apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`,
+  `npm run build:data`.

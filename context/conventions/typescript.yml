@@ -11,11 +11,17 @@ rule: |
     - НИКОГДА не использовать `any`. Для props MUI — `ComponentProps<...>`.
       Если тип действительно неизвестен на границе — `unknown` с явной
       проверкой типа.
-    - `resolveJsonModule: true` — данные из `data/*.json` импортируем
-      как модули с типом (`as Robot[]`).
+    - Данные каталогов импортируются как типизированные const из
+      `@mechs/shared` — generated-модули `packages/shared/src/generated/*.ts`
+      объявлены `as const satisfies readonly <Type>[]`. Это настоящий
+      build-time gate (`tsc -p packages/shared/tsconfig.json --noEmit`
+      падает при дрейфе данных от типа), без каста в сторах.
+    - Запрет `as`-type-assertions в `apps/web/src` — ESLint-правило
+      `@typescript-eslint/consistent-type-assertions: never`. `as const`
+      и `satisfies` разрешены (они не type-assertions).
     - Модульные пути через alias `@/*` → `<app>/src/*` (см.
       `apps/<app>/tsconfig.json` `paths` и `apps/<app>/rspack.config.js`
-      `resolve.alias`). Web: `@/ @build/ @raw/ @img/`; COP: `@/ @img/`.
+      `resolve.alias`). Web: `@/ @raw/ @img/`; COP: `@/ @img/`.
       Относительные импорты вверх (`../`) запрещены eslint-правилом
       `no-restricted-imports` в `apps/*/src` — только alias'ы; соседние
       `./` разрешены. Исключение — `scripts/**` (там alias-инфраструктуры

@@ -1,5 +1,5 @@
 import { Chip } from '@mui/material';
-import type { Todo, TodoStatus } from '@/types/todo';
+import type { Todo, TodoStatus } from '@mechs/shared';
 import { CardRoot, HeaderRow, TextRow, Meta, Note } from './TodoCard.styles';
 
 interface TodoCardProps {

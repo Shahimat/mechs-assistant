@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, CircularProgress, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useBlueprintsStore } from '@/stores/blueprints/store';
-import type { Blueprint, BlueprintCategory } from '@/types/blueprint';
+import type { Blueprint, BlueprintCategory } from '@mechs/shared';
 import { CatalogHeader } from '@/components/catalog/CatalogHeader';
 import { CatalogSection } from '@/components/catalog/CatalogSection';
 import { CatalogGrid } from '@/components/catalog/CatalogGrid';

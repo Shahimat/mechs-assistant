@@ -1,5 +1,5 @@
 name: mechs-assistant
-description: Ассистент игры Мехи.Земля — монорепо (npm workspaces). apps/web — публичный WEB-справочник (карточные каталоги + фундамент под калькулятор прокачки); apps/cop — десктоп-клиент клана (Tauri, COP); packages/shared — скаффолд общего слоя.
+description: Ассистент игры Мехи.Земля — монорепо (npm workspaces). apps/web — публичный WEB-справочник (карточные каталоги + фундамент под калькулятор прокачки); apps/cop — десктоп-клиент клана (Tauri, COP); packages/shared — общий слой, владелец data-слоя (source-каталоги, иконки, типы, merged-generated).
 author:
   name: Gevorg Nakhapetyan
   email: ngs22071993@gmail.com
@@ -53,7 +53,7 @@ runtime:
 
 paths:
   source: apps/web/src/ # SPA-справочник; десктоп-клиент — apps/cop/src/, общий слой — packages/shared/src/
-  data_processed: data/robots.json
+  data_processed: packages/shared/data/robots.json # parsed-source; merged-generated — packages/shared/src/generated/*.ts
   data_raw: raw-data/ # gitignored, HTML-выгрузки со страниц вики (исходники для robots.json)
   docs_entities: docs/entities/
   docs_behavior: docs/behavior/

@@ -5,34 +5,38 @@ version: '1.x'
 
 description: |
   Каталог мехов (роботов) игры Мехи.Земля. Единый источник данных
-  приложения по мехам. В zustand-стор импортируется merged JSON
-  (`@build/data/robots.json`) — массив объектов `Robot` без сетевого
-  слоя. Merged JSON генерируется build-time скриптом `scripts/build-data`:
-  parsed-данные `data/robots.json` мержатся с overlay
-  `data/overrides/robots.yml`, каждый мех получает `_meta.overlayFields`,
-  `_meta.overlayUpdatedAt`, `_meta.overlaySource` — на них UI строит
-  подсветку уточнённых полей. Схема — TypeScript-типы в
-  `apps/web/src/types/robot.ts`.
+  приложения по мехам. В zustand-стор импортируется типизированный const
+  `robotsData: readonly Robot[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/robots.ts`) — массив объектов `Robot`
+  без сетевого слоя и без каста. Generated-модуль эмитится build-time
+  скриптом `scripts/build-data`: parsed-данные
+  `packages/shared/data/robots.json` мержатся с overlay
+  `packages/shared/data/overrides/robots.yml`, каждый мех получает
+  `_meta.overlayFields`, `_meta.overlayUpdatedAt`, `_meta.overlaySource`
+  — на них UI строит подсветку уточнённых полей. Схема — TypeScript-типы в
+  `packages/shared/src/types/robot.ts`.
 
   Первичный источник — вики `new.mechs.su`, подстраницы по типам мехов:
   Боец (page_id=3301), Транспортник (3088), Добытчик (3099),
-  Разведчик (3102). Наполнение и обновление `data/robots.json` —
-  универсальный парсер `parser--wiki`. Overlay `data/overrides/robots.yml`
+  Разведчик (3102). Наполнение и обновление
+  `packages/shared/data/robots.json` — универсальный парсер `parser--wiki`.
+  Overlay `packages/shared/data/overrides/robots.yml`
   синкается из Google Sheets через `parser--google-sheets`
   (см. convention `data-overlay`).
 
   Пилот-каталог MVP1 (подход C): цепочка
-  `wiki → parser--wiki → data/robots.json → merger → .build/data/robots.json
-  → view` плюс параллельная ветка `Sheets → parser--google-sheets →
-  data/overrides/robots.yml → merger` обкатана на мехах и готова к
+  `wiki → parser--wiki → packages/shared/data/robots.json → merger →
+  packages/shared/src/generated/robots.ts → view` плюс параллельная ветка
+  `Sheets → parser--google-sheets → packages/shared/data/overrides/robots.yml
+  → merger` обкатана на мехах и готова к
   накатыванию на остальные 10 каталогов.
 
 source_files:
-  parsed: data/robots.json
-  overlay: data/overrides/robots.yml
-  merged: .build/data/robots.json # генерируется build-time, импортируется стором
+  parsed: packages/shared/data/robots.json
+  overlay: packages/shared/data/overrides/robots.yml
+  generated: packages/shared/src/generated/robots.ts # committed, as const satisfies readonly Robot[]
   merger: scripts/build-data/index.ts
-  types: apps/web/src/types/robot.ts
+  types: packages/shared/src/types/robot.ts
 
 wiki_source:
   page_ids: [3301, 3088, 3099, 3102]
@@ -64,7 +68,7 @@ schema:
     - howitzerDamage
     - missChance
     - description
-    - iconPath # data/icons/mechs/<key>.webp (пишет parser--wiki)
+    - iconPath # packages/shared/data/icons/mechs/<key>.webp (пишет parser--wiki)
     - wikiUrl
 
 features_enabled: [json-source, typed-schema]

@@ -16,4 +16,4 @@ export const SHEETS_MAP: Record<string, string> = {
   // skills: 'data--skills-catalog',
 };
 
-export const OVERRIDES_DIR = 'data/overrides';
+export const OVERRIDES_DIR = 'packages/shared/data/overrides';

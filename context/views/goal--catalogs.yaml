@@ -10,7 +10,7 @@ why: |
 
 description: |
   Источник правды overlay — Google Sheets (одна таблица, лист на каталог) →
-  parser-google-sheets тянет через API → data/overrides/<catalog>.yml (авто-кэш
+  parser-google-sheets тянет через API → packages/shared/data/overrides/<catalog>.yml (авто-кэш
   в репе, не редактируется вручную) → build-time merge поверх parsed-JSON.
   Наполнение = ручная работа редакторов (2 разработчика + доверенные игроки).
   Детали конвейера — convention data-overlay.
@@ -26,7 +26,6 @@ tasks:
   low:
     - "blueprints: финальная привязка producesKey к конкретным вариантам целей через overlay — parser даёт translit имени без резолва ambiguity (Чертеж Пулемёт → 'pulemyot', но в weapons 15+ пулемётов разного уровня); редактор указывает точную привязку через Sheets → фаза feat → нет"
     - 'добавить недостающих мехов через overlay (Грач — свежий, отсутствует в вики; Снеговик/Стужа — сезонные, страница вики 404) → нужен ручной ввод → нет'
-    - 'TS-приведение robotsData as Robot[] не даёт runtime-валидации — рассмотреть zod/valibot для JSON-схемы (актуально для всех 11 data-сущностей) → нет'
     - 'заменить placeholder-иконку плитки «Планы разработки» на HomePage — финальный ассет из assets/raw/4-icons-on-main-page.png → фаза feat → нет'
 
 depends_on: []

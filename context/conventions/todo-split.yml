@@ -38,6 +38,6 @@ rule: |
   **Чтение агентом.** В сценариях `report` / «где активно» / «какие
   задачи в работе» — читать оба источника: структуру целей
   (`context/views/goals.yaml` + релевантные `goal--<key>.yaml`) и
-  `data/overrides/todos.yml` (файл в git, всегда актуален относительно
-  последнего sync; `.build/data/todos.json` может отставать между
-  build'ами).
+  `packages/shared/data/overrides/todos.yml` (файл в git, всегда актуален
+  относительно последнего sync; generated-модуль
+  `packages/shared/src/generated/todos.ts` может отставать между build'ами).

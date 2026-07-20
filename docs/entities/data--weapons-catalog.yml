@@ -9,11 +9,13 @@ description: |
   переиспользуемого конвейера `parser--wiki` + `parser--google-sheets`
   + `build-data` merger.
 
-  В zustand-стор импортируется merged JSON (`@build/data/weapons.json`)
-  — массив объектов `Weapon` без сетевого слоя. Merged JSON генерируется
+  В zustand-стор импортируется типизированный const `weaponsData:
+  readonly Weapon[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/weapons.ts`) — массив объектов `Weapon`
+  без сетевого слоя и без каста. Generated-модуль эмитится
   build-time скриптом `scripts/build-data` (общий для всех каталогов):
-  parsed-данные `data/weapons.json` мержатся с overlay
-  `data/overrides/weapons.yml`, каждая запись получает
+  parsed-данные `packages/shared/data/weapons.json` мержатся с overlay
+  `packages/shared/data/overrides/weapons.yml`, каждая запись получает
   `_meta.overlayFields`, `_meta.overlayUpdatedAt`, `_meta.overlaySource`
   — на них UI строит подсветку уточнённых полей.
 
@@ -34,12 +36,12 @@ description: |
   `group`; русские подписи капсул — из hardcoded таблицы в
   `WeaponsCatalog.tsx`.
 
-  Overlay `data/overrides/weapons.yml` синкается из Google Sheets
+  Overlay `packages/shared/data/overrides/weapons.yml` синкается из Google Sheets
   (лист `weapons`) через `parser--google-sheets`. Через overlay можно
   добавлять и полностью новые сущности — merger заводит запись, даже
   если ключа нет в parsed (см. convention `data-overlay`, раздел
   «Что живёт в overlay», пункт про новые сущности). Схема — TS-типы
-  в `apps/web/src/types/weapon.ts`.
+  в `packages/shared/src/types/weapon.ts`.
 
   **Трансформация weapon (`transformsFrom`).** Большинство weapon'ов
   на вики имеют цепочку преобразований: `Мортира ← Мортира 5 ← Мортира
@@ -52,12 +54,12 @@ description: |
   ветвь параллельна `data--blueprints-catalog` (крафт с нуля).
 
 source_files:
-  parsed: data/weapons.json
-  overlay: data/overrides/weapons.yml
-  merged: .build/data/weapons.json # build-time
+  parsed: packages/shared/data/weapons.json
+  overlay: packages/shared/data/overrides/weapons.yml
+  generated: packages/shared/src/generated/weapons.ts # committed, as const satisfies readonly Weapon[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/weapons.ts # специфичный резолвер
-  types: apps/web/src/types/weapon.ts
+  types: packages/shared/src/types/weapon.ts
 
 wiki_source:
   root_page_id: 3341 # оглавление «Вооружение»
@@ -90,7 +92,7 @@ schema:
     - sellPrice # { bonds?, regls? }
     - craftFromBlueprints # список названий чертежей
     - description
-    - iconPath # data/icons/weapons/<key>.webp
+    - iconPath # packages/shared/data/icons/weapons/<key>.webp
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge]

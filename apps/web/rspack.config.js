@@ -31,7 +31,6 @@ export default defineConfig({
     extensions: ['.tsx', '.ts', '.jsx', '.js'],
     alias: {
       '@': path.resolve(__dirname, 'src'),
-      '@build': path.resolve(__dirname, '../../.build'),
       '@raw': path.resolve(__dirname, '../../assets/raw'),
       '@img': path.resolve(__dirname, 'assets/images'),
     },
@@ -90,7 +89,7 @@ export default defineConfig({
     new rspack.CopyRspackPlugin({
       patterns: [
         {
-          from: path.resolve(__dirname, '../../data/icons'),
+          from: path.resolve(__dirname, '../../packages/shared/data/icons'),
           to: 'data/icons',
           noErrorOnMissing: true,
         },
@@ -109,7 +108,6 @@ export default defineConfig({
     hot: true,
     open: true,
     historyApiFallback: true,
-    watchFiles: ['../../.build/**/*.json'],
   },
   optimization: {
     usedExports: true,

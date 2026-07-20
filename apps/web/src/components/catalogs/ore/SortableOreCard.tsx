@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { OreCard } from './OreCard';
-import type { Ore } from '@/types/ore';
+import type { Ore } from '@mechs/shared';
 import { SortableWrapper } from './SortableOreCard.styles';
 
 interface SortableOreCardProps {

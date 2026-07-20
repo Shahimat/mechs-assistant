@@ -5,20 +5,24 @@ entities: [data--ore-catalog]
 title: Каждая запись в ore.json соответствует типу Ore (TS strict)
 
 scenarios:
-  - given: "TypeScript strict включён (`strict: true`) и `resolveJsonModule: true`"
-    when: файл `store.ts` импортирует `oreData` из `@build/data/ore.json` и
-      приводит его к `Ore[]`
+  - given: "TypeScript strict включён (`strict: true`)"
+    when: файл `store.ts` импортирует типизированный const `oreData:
+      readonly Ore[]` из `@mechs/shared` (без каста)
     then: |
-      сборка проходит без ошибок типа, `Ore`-типы из `apps/web/src/types/ore.ts`
+      сборка проходит без ошибок типа, `Ore`-типы из `packages/shared/src/types/ore.ts`
       применимы ко всем записям.
 
-  - given: в JSON появилась запись без `stats.weight`
+  - given: в generated-данных появилась запись без `stats.weight`
     when: разработчик пытается собрать проект (`npm run build`)
     then: |
-      сборка/typecheck должны падать. Оговорка про runtime-валидацию та же,
-      что для всех data-каталогов.
+      сборка/typecheck падает. Generated-модуль
+      `packages/shared/src/generated/ore.ts` объявлен `as const satisfies
+      readonly Ore[]`, поэтому `tsc -p packages/shared/tsconfig.json
+      --noEmit` — настоящий build-time gate: рассинхрон данных и типа
+      роняет сборку (не runtime-валидация, но реальная compile-time
+      проверка, а не assert).
 
 verified: true
-verified_at: 2026-07-13
+verified_at: 2026-07-20
 verified_note: |
-  Проверено: `npm run build` и `tsc --noEmit` проходят без ошибок типа. `Ore`/`OreStats` описаны в `apps/web/src/types/ore.ts` (`stats.weight` + опциональные `foundIn: string[]`, `sellPrice`, `craftFromBlueprints`, `description`). Все 8 записей содержат `stats.weight` (валидация в parsePage). Оговорка про runtime-валидацию та же, что для всех data-каталогов (assert `as Ore[]`, не zod).
+  Data-слой переехал в `@mechs/shared`: generated-модуль `packages/shared/src/generated/ore.ts` объявлен `as const satisfies readonly Ore[]` — реальный build-time gate (`tsc -p packages/shared/tsconfig.json --noEmit` падает при дрейфе; не runtime-валидация). `Ore`/`OreStats` описаны в `packages/shared/src/types/ore.ts` (`stats.weight` + опциональные `foundIn: string[]`, `sellPrice`, `craftFromBlueprints`, `description`). Все 8 записей содержат `stats.weight` (валидация в parsePage). Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

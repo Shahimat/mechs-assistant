@@ -9,8 +9,10 @@ description: |
   components. Гибридный (parsed + overlay через стандартный `data-overlay`
   механизм).
 
-  В zustand-стор импортируется merged JSON (`@build/data/loot.json`) —
-  массив объектов `Loot`. Merged JSON генерируется build-time скриптом
+  В zustand-стор импортируется типизированный const `lootData: readonly
+  Loot[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/loot.ts`) — массив объектов `Loot`
+  без каста. Generated-модуль эмитится build-time скриптом
   `scripts/build-data`.
 
   Первичный источник — **три страницы** вики (по одной на источник):
@@ -38,17 +40,17 @@ description: |
   позволяет перезаписать/уточнить любое поле — цену, вес, иконку,
   описание.
 
-  Overlay `data/overrides/loot.yml` синкается из Google Sheets (лист
+  Overlay `packages/shared/data/overrides/loot.yml` синкается из Google Sheets (лист
   `loot`) через `parser--google-sheets`. Схема — TS-типы в
-  `apps/web/src/types/loot.ts`.
+  `packages/shared/src/types/loot.ts`.
 
 source_files:
-  parsed: data/loot.json
-  overlay: data/overrides/loot.yml
-  merged: .build/data/loot.json # build-time
+  parsed: packages/shared/data/loot.json
+  overlay: packages/shared/data/overrides/loot.yml
+  generated: packages/shared/src/generated/loot.ts # committed, as const satisfies readonly Loot[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/loot.ts
-  types: apps/web/src/types/loot.ts
+  types: packages/shared/src/types/loot.ts
 
 wiki_source:
   root_page_ids: [3023, 3027, 20118] # seeds для BFS, каждая с зашитым source
@@ -73,7 +75,7 @@ schema:
     - foundIn # `string[]` — список источников выпадения (когда поле есть на вики)
     - sellPrice # { bonds?, regls? } — у лута встречены только Боны
     - description
-    - iconPath # data/icons/loot/<key>.webp
+    - iconPath # packages/shared/data/icons/loot/<key>.webp
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge]

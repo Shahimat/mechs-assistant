@@ -1,14 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Weapon } from '@/types/weapon';
-// Merged JSON (parsed + overrides + _meta), генерируется scripts/build-data
-// перед rspack build. Alias `@build` см. rspack.config.js / tsconfig.json.
-import weaponsData from '@build/data/weapons.json';
+import { weapons as weaponsData, type Weapon } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface WeaponsState {
-  weapons: Weapon[];
+  weapons: readonly Weapon[];
   favorites: string[];
   /** Флаг: гидратация из IndexedDB завершена (успешно или пусто). */
   _persistHydrated: boolean;
@@ -39,7 +36,7 @@ export const useWeaponsStore = create<WeaponsState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            weapons: weaponsData as Weapon[],
+            weapons: weaponsData,
             isLoading: false,
             error: null,
           });

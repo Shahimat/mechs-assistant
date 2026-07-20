@@ -5,26 +5,37 @@ entities: [data--items-catalog]
 title: Каждая запись в items.json соответствует типу Item (TS strict)
 
 scenarios:
-  - given: 'TypeScript strict включён (`strict: true`) и `resolveJsonModule: true`'
-    when: файл `store.ts` импортирует `itemsData` из
-      `@build/data/items.json` и приводит его к `Item[]`
+  - given: 'TypeScript strict включён (`strict: true`)'
+    when: файл `store.ts` импортирует типизированный const `itemsData:
+      readonly Item[]` из `@mechs/shared` (без каста)
     then: |
       сборка проходит без ошибок типа, `Item`-типы из
-      `apps/web/src/types/item.ts` применимы ко всем записям.
+      `packages/shared/src/types/item.ts` применимы ко всем записям.
 
-  - given: в JSON появилась запись с отсутствующим `subtype` или `stats.weight`
+  - given: в generated-данных появилась запись с отсутствующим `subtype` или `stats.weight`
     when: разработчик пытается собрать проект (`npm run build`)
     then: |
-      сборка/typecheck должны падать. На практике проверка через `as Item[]`
-      — assert, не runtime-валидация (та же оговорка для всех data-каталогов).
+      сборка/typecheck падает. Generated-модуль
+      `packages/shared/src/generated/items.ts` объявлен `as const satisfies
+      readonly Item[]`, поэтому `tsc -p packages/shared/tsconfig.json
+      --noEmit` — настоящий build-time gate: рассинхрон данных и типа
+      роняет сборку (не runtime-валидация, но реальная compile-time
+      проверка, а не assert).
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Схема реализована: `ItemSubtype` расширен 'upgrade' (8 значений),
-  `ItemProvidesSkill { skillKey: string; value: number }` заведён как
-  overlay-поле, `Item.providesSkill?: ItemProvidesSkill`. Парсер тянет 6
-  апгрейдов из seed 3950 (`/wiki/modification/installation-skills`);
-  уровни 7-8 — через overlay. `providesSkill` рендерится в
-  `ItemDetail.tsx` секцией «Прибавка к навыку» только когда заполнен.
-  `npx tsc --noEmit` — 0 ошибок.
+  Data-слой переехал в `@mechs/shared`: generated-модуль
+  `packages/shared/src/generated/items.ts` объявлен `as const satisfies
+  readonly Item[]` — реальный build-time gate (`tsc -p
+  packages/shared/tsconfig.json --noEmit` падает при дрейфе; не runtime-
+  валидация). Схема в `packages/shared/src/types/item.ts`: `ItemSubtype`
+  расширен 'upgrade' (8 значений), `ItemProvidesSkill { skillKey: string;
+  value: number }` заведён как overlay-поле, `Item.providesSkill?:
+  ItemProvidesSkill`. Парсер тянет 6 апгрейдов из seed 3950
+  (`/wiki/modification/installation-skills`); уровни 7-8 — через overlay.
+  `providesSkill` рендерится в `ItemDetail.tsx` секцией «Прибавка к
+  навыку» только когда заполнен. Ре-верифицировано этой сессией зелёными
+  `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p
+  apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`,
+  `npm run build:data`.

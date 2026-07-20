@@ -11,9 +11,11 @@ description: |
 
   В отличие от каталогов, лист `todo` — единственный источник (нет
   parser-wiki, нет merge с parsed). Механика та же, что и overlay:
-  `parser-google-sheets` тянет `todo` → `data/todos.yml`, build-time
-  копирует в `.build/data/todos.json`. UI-стор читает merged JSON, view
-  группирует по приоритету и выводит на странице `/todo`.
+  `parser-google-sheets` тянет `todo` → `packages/shared/data/overrides/todos.yml`,
+  build-time эмитит generated-модуль `packages/shared/src/generated/todos.ts`
+  (`as const satisfies readonly Todo[]`). UI-стор импортирует типизированный
+  const `todosData: readonly Todo[]` из `@mechs/shared`, view группирует по
+  приоритету и выводит на странице `/todo`.
 
   Значения `priority` и `status` — русские, с dropdown-validation в
   Sheets (`strict: true`), чтобы не было опечаток. Сортировка в UI —
@@ -27,11 +29,11 @@ description: |
   минут.
 
 source_files:
-  overlay: data/overrides/todos.yml # синкается из Sheets
-  merged: .build/data/todos.json # build-time
+  overlay: packages/shared/data/overrides/todos.yml # синкается из Sheets
+  generated: packages/shared/src/generated/todos.ts # committed, as const satisfies readonly Todo[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-google-sheets/index.ts # расширен обработкой листа `todo`
-  types: apps/web/src/types/todo.ts
+  types: packages/shared/src/types/todo.ts
   setup: scripts/setup-todo-sheet/index.ts # идемпотентная настройка заголовков + dropdown
 
 sheet:

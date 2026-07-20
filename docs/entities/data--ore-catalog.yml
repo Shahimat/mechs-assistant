@@ -10,8 +10,10 @@ description: |
   конвейеру `parser--wiki` + `parser--google-sheets` + `build-data`
   merger.
 
-  В zustand-стор импортируется merged JSON (`@build/data/ore.json`) —
-  массив объектов `Ore`. Merged JSON генерируется build-time скриптом
+  В zustand-стор импортируется типизированный const `oreData: readonly
+  Ore[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/ore.ts`) — массив объектов `Ore`
+  без каста. Generated-модуль эмитится build-time скриптом
   `scripts/build-data`.
 
   Первичный источник — единственная страница вики `?page_id=3036`
@@ -27,17 +29,17 @@ description: |
   количества и шанса нет: только имя источника (подарок/пак/руды монстров
   и т.п.). Поэтому `foundIn: string[]`, не `LootDrop[]`.
 
-  Overlay `data/overrides/ore.yml` синкается из Google Sheets (лист
+  Overlay `packages/shared/data/overrides/ore.yml` синкается из Google Sheets (лист
   `ore`) через `parser--google-sheets`. Схема — TS-типы в
-  `apps/web/src/types/ore.ts`.
+  `packages/shared/src/types/ore.ts`.
 
 source_files:
-  parsed: data/ore.json
-  overlay: data/overrides/ore.yml
-  merged: .build/data/ore.json # build-time
+  parsed: packages/shared/data/ore.json
+  overlay: packages/shared/data/overrides/ore.yml
+  generated: packages/shared/src/generated/ore.ts # committed, as const satisfies readonly Ore[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/ore.ts
-  types: apps/web/src/types/ore.ts
+  types: packages/shared/src/types/ore.ts
 
 wiki_source:
   page_ids: [3036]
@@ -62,7 +64,7 @@ schema:
     - sellPrice # { bonds?, regls? } — у руд встречены только Боны
     - craftFromBlueprints
     - description
-    - iconPath # data/icons/ore/<key>.webp
+    - iconPath # packages/shared/data/icons/ore/<key>.webp
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge]

@@ -8,8 +8,10 @@ scenarios:
   - given: пользователь открыл `/catalogs/blueprints-catalog`, стор пуст
     when: срабатывает `initializeBlueprints` через useEffect
     then: |
-      состояние `blueprints` заполнено массивом из
-      `@build/data/blueprints.json`, `isLoading` = false, `error` = null.
+      состояние `blueprints` заполнено типизированным const
+      `blueprintsData: readonly Blueprint[]` из generated-модуля
+      `packages/shared/src/generated/blueprints.ts` (импорт из
+      `@mechs/shared`), `isLoading` = false, `error` = null.
 
   - given: JSON распарсен, но массив пустой
     when: срабатывает `initializeBlueprints`
@@ -22,10 +24,16 @@ scenarios:
       `isLoading = false`, `error` = текст, view показывает error state.
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Стор `apps/web/src/stores/blueprints/store.ts` создан по паттерну items, читает
-  `@build/data/blueprints.json` (211 записей). Прогон `sync:wiki
-  blueprints` + `build:data` — успешен. Три сценария соответствуют
-  реализации: `initializeBlueprints` синхронно грузит массив, ставит
-  isLoading=false; пустой массив → empty state; ошибка чтения → error.
+  Data-слой переехал в `@mechs/shared`: стор
+  `apps/web/src/stores/blueprints/store.ts` создан по паттерну items,
+  импортирует типизированный const `blueprintsData: readonly Blueprint[]`
+  из generated-модуля `packages/shared/src/generated/blueprints.ts`
+  (`as const satisfies readonly Blueprint[]`, без каста; 211 записей).
+  Прогон `sync:wiki blueprints` + `build:data` — успешен. Три сценария
+  соответствуют реализации: `initializeBlueprints` синхронно грузит
+  массив, ставит isLoading=false; пустой массив → empty state; ошибка
+  чтения → error. Ре-верифицировано этой сессией зелёными `tsc -p
+  packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json
+  --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

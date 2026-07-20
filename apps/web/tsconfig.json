@@ -4,7 +4,6 @@
     /* Paths — с TS 5.5+ baseUrl больше не требуется, paths относятся к директории tsconfig */
     "paths": {
       "@/*": ["./src/*"],
-      "@build/*": ["../../.build/*"],
       "@raw/*": ["../../assets/raw/*"],
       "@img/*": ["./assets/images/*"]
     }

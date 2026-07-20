@@ -2,14 +2,16 @@ id: data--robots-catalog-loaded-from-json
 kind: behavior
 namespace: catalog
 entities: [data--robots-catalog]
-title: Каталог роботов загружается из data/robots.json при инициализации стора
+title: Каталог роботов загружается из generated-модуля при инициализации стора
 
 scenarios:
   - given: пользователь открыл приложение, стор роботов ещё пустой
     when: срабатывает `initializeRobots` (через useEffect в корневом
       компоненте `view--robots-catalog`)
     then: |
-      состояние стора `robots` заполнено массивом из `data/robots.json`,
+      состояние стора `robots` заполнено типизированным const
+      `robotsData: readonly Robot[]` из generated-модуля
+      `packages/shared/src/generated/robots.ts` (импорт из `@mechs/shared`),
       `isLoading` перешёл из true в false, `error` = null.
 
   - given: JSON успешно распарсен, но массив пустой
@@ -25,14 +27,18 @@ scenarios:
       показывает error state.
 
 verified: true
-verified_at: 2026-07-12
+verified_at: 2026-07-20
 verified_note: |
-  Проверено чтением кода: `RobotsCatalog.tsx:89-93` — useEffect вызывает
-  `initializeRobots()` при пустом сторе; `store.ts:40-56` — impl
+  Data-слой переехал в `@mechs/shared`: `RobotsCatalog.tsx` — useEffect
+  вызывает `initializeRobots()` при пустом сторе; `store.ts` — impl
   синхронный через `set({ isLoading }) → try/set(robots) / catch/set(error)`.
-  Empty/error state отрисовывается в `RobotsCatalog.tsx:184-206`.
-  Оговорка: стор импортирует данные из `@build/data/robots.json` —
-  merged JSON (parsed + overrides + _meta), генерируется build-time
-  скриптом `scripts/build-data`. Первичный источник (`data/robots.json`)
-  и overlay (`data/overrides/robots.yml`) прогоняются через merger.
-  См. entity `data--robots-catalog`.
+  Empty/error state отрисовывается в `RobotsCatalog.tsx`. Стор импортирует
+  типизированный const `robotsData: readonly Robot[]` из generated-модуля
+  `packages/shared/src/generated/robots.ts` (`as const satisfies readonly
+  Robot[]`, без каста), эмитится build-time скриптом `scripts/build-data`
+  из `packages/shared/data/robots.json` (parsed) +
+  `packages/shared/data/overrides/robots.yml` (overlay). Верифицировано
+  `npm run build:data → ✓ robots: merged 97 entries`. См. entity
+  `data--robots-catalog`. Ре-верифицировано этой сессией зелёными `tsc -p
+  packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json
+  --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

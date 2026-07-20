@@ -9,8 +9,10 @@ description: |
   мехов, weapons, equipment, ammo, items, ore. Гибридный (parsed + overlay
   рецептов).
 
-  В zustand-стор импортируется merged JSON (`@build/data/components.json`)
-  — массив объектов `Component`. Merged JSON генерируется build-time
+  В zustand-стор импортируется типизированный const `componentsData:
+  readonly Component[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/components.ts`) — массив объектов
+  `Component` без каста. Generated-модуль эмитится build-time
   скриптом `scripts/build-data`.
 
   Первичный источник — единственная страница вики `?page_id=3955`
@@ -23,23 +25,23 @@ description: |
   **Гибридная модель.** Парсер тянет базовые поля (name, weight,
   sellPrice, description, craftFromBlueprints, iconPath). Классификация
   (`kind`) и **рецепты** (`recipe`) — приходят через overlay
-  (`data/overrides/components.yml`), потому что на вики этой информации
+  (`packages/shared/data/overrides/components.yml`), потому что на вики этой информации
   практически нет. Overlay-колонки в Sheets заведены, но пустые до
   ручного наполнения. Рецепты нужны для MVP2 (калькулятор прокачки
   разворачивает целевой уровень меха в дерево ресурсов через связку
   компонентов). Для MVP1 UI работает без рецептов.
 
-  Overlay `data/overrides/components.yml` синкается из Google Sheets
+  Overlay `packages/shared/data/overrides/components.yml` синкается из Google Sheets
   (лист `components`) через `parser--google-sheets`. Схема — TS-типы
-  в `apps/web/src/types/component.ts`.
+  в `packages/shared/src/types/component.ts`.
 
 source_files:
-  parsed: data/components.json
-  overlay: data/overrides/components.yml
-  merged: .build/data/components.json # build-time
+  parsed: packages/shared/data/components.json
+  overlay: packages/shared/data/overrides/components.yml
+  generated: packages/shared/src/generated/components.ts # committed, as const satisfies readonly Component[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/components.ts
-  types: apps/web/src/types/component.ts
+  types: packages/shared/src/types/component.ts
 
 wiki_source:
   page_ids: [3955]
@@ -67,7 +69,7 @@ schema:
     - recipe # `RecipeItem[]` — overlay: из чего собирается (name + count); формат Sheets `Плата|2; Кислота|1`
     - sellPrice # { bonds?, regls? } — parsed, у компонентов встречены только Боны
     - description # parsed
-    - iconPath # data/icons/components/<key>.webp
+    - iconPath # packages/shared/data/icons/components/<key>.webp
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge, hybrid-overlay]

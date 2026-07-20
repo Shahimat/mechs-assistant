@@ -12,9 +12,11 @@ rule: |
       `apps/cop/dist/` (COP, дальше упаковывается Tauri).
     - TS/TSX — `builtin:swc-loader` (без `ts-loader`).
     - Alias'ы `resolve.alias`: SPA — `@`→`apps/web/src`,
-      `@img`→`apps/web/assets/images` (+ tsconfig `@build @raw`); COP —
+      `@img`→`apps/web/assets/images` (+ tsconfig `@raw`); COP —
       `@`→`apps/cop/src`, `@img`→`apps/cop/assets/images`. Держать в
-      синхроне с `paths` в соответствующем `tsconfig.json`.
+      синхроне с `paths` в соответствующем `tsconfig.json`. Данные
+      каталогов — через workspace-пакет `@mechs/shared`, не alias
+      (прежний data-alias убран вместе с выносом data-слоя в shared).
     - `optimization.usedExports + sideEffects` включены — MUI
       tree-shaking работает при именованных импортах (см. convention
       `mui-imports`).

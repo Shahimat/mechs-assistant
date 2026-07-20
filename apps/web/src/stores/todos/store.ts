@@ -1,10 +1,9 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import type { Todo } from '@/types/todo';
-import todosData from '@build/data/todos.json';
+import { todos as todosData, type Todo } from '@mechs/shared';
 
 interface TodosState {
-  todos: Todo[];
+  todos: readonly Todo[];
   isLoading: boolean;
   error: string | null;
   initializeTodos: () => void;
@@ -26,7 +25,7 @@ export const useTodosStore = create<TodosState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            todos: todosData as Todo[],
+            todos: todosData,
             isLoading: false,
             error: null,
           });

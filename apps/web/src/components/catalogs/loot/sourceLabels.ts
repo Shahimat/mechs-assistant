@@ -1,5 +1,5 @@
 import type { FilterPair } from '@/components/catalog/hooks/usePairFilter';
-import type { LootSource } from '@/types/loot';
+import type { LootSource } from '@mechs/shared';
 
 /** Русские подписи источников — для chip'ов в карточке и лейблов фильтра. */
 export const SOURCE_LABELS: Record<LootSource, string> = {
@@ -15,8 +15,12 @@ const SOURCE_PAIRS: FilterPair<string>[] = [
   { key: 'pirate', label: 'Пираты', values: ['pirate'] },
 ];
 
+const SOURCE_LABEL_LOOKUP: Record<string, string> = Object.fromEntries(
+  Object.entries(SOURCE_LABELS)
+);
+
 function labelFor(source: string): string {
-  return SOURCE_LABELS[source as LootSource] ?? source;
+  return SOURCE_LABEL_LOOKUP[source] ?? source;
 }
 
 export const PAIRS_WITH_LABELS: FilterPair<string>[] = SOURCE_PAIRS.map((p) => ({

@@ -1,7 +1,7 @@
 import { memo, useState, type MouseEvent } from 'react';
 import { CardActionArea, CardContent, Typography, Chip } from '@mui/material';
 import { StarBorder } from '@mui/icons-material';
-import type { Blueprint } from '@/types/blueprint';
+import type { Blueprint } from '@mechs/shared';
 import { isOverlaidField } from '@/utils/overlay';
 import { resolveIconUrl } from '@/utils/icons';
 import { lookupName } from '@/utils/crossCatalogLookup';

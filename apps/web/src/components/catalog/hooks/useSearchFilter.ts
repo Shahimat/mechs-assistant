@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 
-export function useSearchFilter<T>(items: T[], getName: (item: T) => string) {
+export function useSearchFilter<T>(items: readonly T[], getName: (item: T) => string) {
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {

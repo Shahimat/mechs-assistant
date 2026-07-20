@@ -4,8 +4,10 @@ rule: |
   (`QueryClientProvider` в `apps/web/src/index.tsx`) с настройками:
     refetchOnWindowFocus: false, retry: 1.
   Реальных queries в проекте пока НЕТ — данные приезжают build-time
-  merger'ом (`scripts/build-data`) в `.build/data/robots.json` и
-  импортируются в zustand-стор напрямую. Если появятся:
+  merger'ом (`scripts/build-data`) в generated-модули
+  `packages/shared/src/generated/*.ts` (напр. `robots.ts`) и
+  импортируются в zustand-стор напрямую как типизированные const из
+  `@mechs/shared`. Если появятся:
     - использовать Query Key Factory (фабрика ключей на домен);
     - для состояния загрузки — MUI (`CircularProgress` — как в
       `RobotsCatalog.tsx:184-190`, `Skeleton` для сетки карточек).

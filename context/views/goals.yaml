@@ -34,6 +34,10 @@ goals:
         file: goal--cop-assistant.yaml
         status: active
         one_liner: Помощник по рутине игры (хоткеи, автосброс лута, автопополнение боеприпасов, автоподсчёт) + парсер инвентаря.
+      - key: cop-raid-calculator
+        file: goal--cop-raid-calculator.yaml
+        status: active
+        one_liner: Калькулятор рейда — второй таб COP, дележка лута/валют после совместных рейдов (ростер, снимки бон/реглов, ручной keyboard-first ввод инвентаря, поштучное деление + остаток, ручной помощник торговли); нативная автоматизация — следом.
       - key: cop-launch-game
         file: goal--cop-launch-game.yaml
         status: planned

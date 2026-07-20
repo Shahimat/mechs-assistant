@@ -9,7 +9,9 @@ scenarios:
     when: срабатывает `initializeOre` (через useEffect в корневом компоненте
       `view--ore-catalog`)
     then: |
-      состояние стора `ore` заполнено массивом из `@build/data/ore.json`,
+      состояние стора `ore` заполнено типизированным const
+      `oreData: readonly Ore[]` из generated-модуля
+      `packages/shared/src/generated/ore.ts` (импорт из `@mechs/shared`),
       `isLoading` = false, `error` = null.
 
   - given: JSON успешно распарсен, но массив пустой
@@ -18,11 +20,11 @@ scenarios:
       `ore = []`, view показывает empty state.
 
   - given: при чтении/парсинге JSON выброшена ошибка
-    when: "`initializeOre` попадает в catch"
+    when: '`initializeOre` попадает в catch'
     then: |
       `isLoading = false`, `error` = текст ошибки, view показывает error state.
 
 verified: true
-verified_at: 2026-07-13
+verified_at: 2026-07-20
 verified_note: |
-  Проверено чтением кода и прогонами: `apps/web/src/stores/ore/store.ts` — `initializeOre` импортирует `@build/data/ore.json` (merged JSON) и синхронно ставит `ore`, `isLoading=false`, `error=null` через try/catch. `OreCatalog.tsx` вызывает `initializeOre()` через useEffect при пустом сторе. Merged JSON собирается `scripts/build-data`: `npm run build:data → ✓ ore: merged 8 entries (0 with overlay) → .build/data/ore.json`. `npm run build`, `tsc --noEmit`, `npm run lint` — зелёные. Empty/error state рендерится Alert-компонентами.
+  Data-слой переехал в `@mechs/shared`: `apps/web/src/stores/ore/store.ts` — `initializeOre` импортирует типизированный const `oreData: readonly Ore[]` из generated-модуля `packages/shared/src/generated/ore.ts` (`as const satisfies readonly Ore[]`, без каста) и синхронно ставит `ore`, `isLoading=false`, `error=null` через try/catch. `OreCatalog.tsx` вызывает `initializeOre()` через useEffect при пустом сторе. Generated-модуль эмитится `scripts/build-data`: `npm run build:data → ✓ ore: merged 8 entries (0 with overlay) → packages/shared/src/generated/ore.ts`. Empty/error state рендерится Alert-компонентами. Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

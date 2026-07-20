@@ -9,11 +9,14 @@ scenarios:
     when: срабатывает `initializeEquipment` (через useEffect в корневом
       компоненте `view--equipment-catalog`)
     then: |
-      состояние стора `equipment` заполнено массивом из
-      `@build/data/equipment.json`, `isLoading` перешёл из true в false,
-      `error` = null. Источник — merged JSON, генерируется build-time
-      merger'ом (`scripts/build-data`) из `data/equipment.json` (parsed)
-      и `data/overrides/equipment.yml` (overlay из Google Sheets).
+      состояние стора `equipment` заполнено типизированным const
+      `equipmentData: readonly Equipment[]`, импортированным из
+      `@mechs/shared` (generated-модуль), `isLoading` перешёл из true в
+      false, `error` = null. Источник — generated-модуль
+      `packages/shared/src/generated/equipment.ts`, эмитится build-time
+      merger'ом (`scripts/build-data`) из
+      `packages/shared/data/equipment.json` (parsed) и
+      `packages/shared/data/overrides/equipment.yml` (overlay из Google Sheets).
 
   - given: JSON успешно распарсен, но массив пустой
     when: срабатывает `initializeEquipment`
@@ -27,6 +30,6 @@ scenarios:
       показывает error state.
 
 verified: true
-verified_at: 2026-07-13
+verified_at: 2026-07-20
 verified_note: |
-  Проверено чтением кода и прогонами: `apps/web/src/stores/equipment/store.ts` — `initializeEquipment` (строки 40-56) импортирует `@build/data/equipment.json` (merged JSON) и синхронно ставит `equipment`, `isLoading=false`, `error=null` через try/catch. `EquipmentSubCatalog.tsx:55-59` вызывает `initializeEquipment()` через useEffect при пустом сторе. Merged JSON собирается `scripts/build-data`: `npm run build:data → ✓ equipment: merged 173 entries (0 with overlay) → .build/data/equipment.json`. `npm run build`, `tsc --noEmit`, `npm run lint` — зелёные. Empty/error state рендерится Alert-компонентами в `EquipmentSubCatalog`.
+  Data-слой переехал в `@mechs/shared`: `apps/web/src/stores/equipment/store.ts` — `initializeEquipment` импортирует типизированный const `equipmentData: readonly Equipment[]` из generated-модуля `packages/shared/src/generated/equipment.ts` (`as const satisfies readonly Equipment[]`, без каста) и синхронно ставит `equipment`, `isLoading=false`, `error=null` через try/catch. `EquipmentSubCatalog.tsx` вызывает `initializeEquipment()` через useEffect при пустом сторе. Generated-модуль эмитится `scripts/build-data`: `npm run build:data → ✓ equipment: merged 173 entries (0 with overlay) → packages/shared/src/generated/equipment.ts`. Empty/error state рендерится Alert-компонентами в `EquipmentSubCatalog`. Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

@@ -9,7 +9,9 @@ scenarios:
     when: срабатывает `initializeSkills` (через useEffect в корневом
       компоненте `view--skills-catalog`)
     then: |
-      состояние стора `skills` заполнено массивом из `@build/data/skills.json`,
+      состояние стора `skills` заполнено типизированным const
+      `skillsData: readonly Skill[]` из generated-модуля
+      `packages/shared/src/generated/skills.ts` (импорт из `@mechs/shared`),
       `isLoading` = false, `error` = null.
 
   - given: JSON успешно распарсен, но массив пустой
@@ -18,11 +20,11 @@ scenarios:
       `skills = []`, view показывает empty state.
 
   - given: при чтении/парсинге JSON выброшена ошибка
-    when: "`initializeSkills` попадает в catch"
+    when: '`initializeSkills` попадает в catch'
     then: |
       `isLoading = false`, `error` = текст ошибки, view показывает error state.
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Проверено чтением кода и прогонами: `apps/web/src/stores/skills/store.ts` — `initializeSkills` импортирует `@build/data/skills.json` и синхронно ставит `skills`, `isLoading=false`, `error=null`. `SkillsCatalog.tsx` вызывает `initializeSkills()` через useEffect при пустом сторе. Merged JSON собирается `scripts/build-data`: `npm run build:data → ✓ skills: merged 12 entries (0 with overlay) → .build/data/skills.json`. `npm run build`, `tsc --noEmit`, `npm run lint` — зелёные.
+  Data-слой переехал в `@mechs/shared`: `apps/web/src/stores/skills/store.ts` — `initializeSkills` импортирует типизированный const `skillsData: readonly Skill[]` из generated-модуля `packages/shared/src/generated/skills.ts` (`as const satisfies readonly Skill[]`, без каста) и синхронно ставит `skills`, `isLoading=false`, `error=null`. `SkillsCatalog.tsx` вызывает `initializeSkills()` через useEffect при пустом сторе. Generated-модуль эмитится `scripts/build-data`: `npm run build:data → ✓ skills: merged 12 entries (0 with overlay) → packages/shared/src/generated/skills.ts`. Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

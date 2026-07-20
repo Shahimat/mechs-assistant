@@ -50,7 +50,7 @@ export const MECHS_COLUMNS: ColumnSpec[] = [
   { name: 'missChance', description: 'Вероятность промаха в %' },
   { name: 'description', description: 'Свободное описание меха' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/mechs/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/mechs/…)' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];
 
@@ -91,7 +91,7 @@ export const WEAPONS_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'craftFromBlueprints', description: 'Крафтится из чертежей — список через ;' },
   { name: 'description', description: 'Свободное описание оружия' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/weapons/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/weapons/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   {
     name: 'transformsFrom.fromKey',
@@ -153,7 +153,7 @@ export const EQUIPMENT_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'craftFromBlueprints', description: 'Крафтится из чертежей — список через ;' },
   { name: 'description', description: 'Свободное описание' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/equipment/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/equipment/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   {
     name: 'transformsFrom.fromKey',
@@ -213,7 +213,7 @@ export const AMMO_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.bonds', description: 'Цена продажи в бонах (базовая, без «Торговли»)' },
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'description', description: 'Свободное описание боезапаса' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/ammo/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/ammo/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];
@@ -251,7 +251,7 @@ export const ITEMS_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'craftFromBlueprints', description: 'Крафтится из чертежей — список через ;' },
   { name: 'description', description: 'Свободное описание предмета' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/items/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/items/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   {
     name: 'providesSkill.skillKey',
@@ -280,7 +280,7 @@ export const ORE_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'craftFromBlueprints', description: 'Крафтится из чертежей — список через ;' },
   { name: 'description', description: 'Свободное описание руды' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/ore/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/ore/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];
@@ -307,7 +307,7 @@ export const COMPONENTS_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.bonds', description: 'Цена продажи в бонах' },
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'description', description: 'Свободное описание компонента' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/components/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/components/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];
@@ -329,7 +329,7 @@ export const LOOT_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.bonds', description: 'Цена продажи в бонах (базовая, без «Торговли»)' },
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'description', description: 'Свободное описание лут-предмета' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/loot/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/loot/…)' },
   { name: 'wikiUrl', description: 'URL детальной страницы вики' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];
@@ -359,7 +359,7 @@ export const SKILLS_COLUMNS: ColumnSpec[] = [
   },
   {
     name: 'iconPath',
-    description: 'Путь к иконке (например data/icons/skills/…) — иконки не парсим, только автор',
+    description: 'Путь к иконке (например packages/shared/data/icons/skills/…) — иконки не парсим, только автор',
   },
   { name: 'wikiUrl', description: 'URL страницы вики (2902 или 2905)' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
@@ -421,7 +421,7 @@ export const BLUEPRINTS_COLUMNS: ColumnSpec[] = [
   { name: 'sellPrice.bonds', description: 'Цена продажи в бонах (базовая, без «Торговли»)' },
   { name: 'sellPrice.regls', description: 'Цена продажи в реглах' },
   { name: 'description', description: 'Свободное описание чертежа' },
-  { name: 'iconPath', description: 'Путь к иконке (например data/icons/blueprints/…)' },
+  { name: 'iconPath', description: 'Путь к иконке (например packages/shared/data/icons/blueprints/…)' },
   { name: 'wikiUrl', description: 'URL страницы вики (одна из 9 seed-страниц)' },
   { name: 'source_note', description: 'Комментарий редактора (не идёт в JSON)' },
 ];

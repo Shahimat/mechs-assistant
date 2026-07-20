@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { SkillCard } from './SkillCard';
-import type { Skill } from '@/types/skill';
+import type { Skill } from '@mechs/shared';
 import { SortableWrapper } from './SortableSkillCard.styles';
 
 interface SortableSkillCardProps {

@@ -10,10 +10,13 @@ description: |
   по обкатанному конвейеру `parser--wiki` + `parser--google-sheets` +
   `build-data` merger.
 
-  В zustand-стор импортируется merged JSON (`@build/data/equipment.json`)
-  — массив объектов `Equipment` без сетевого слоя. Merged JSON генерируется
+  В zustand-стор импортируется типизированный const `equipmentData:
+  readonly Equipment[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/equipment.ts`) — массив объектов
+  `Equipment` без сетевого слоя и без каста. Generated-модуль эмитится
   build-time скриптом `scripts/build-data`: parsed-данные
-  `data/equipment.json` мержатся с overlay `data/overrides/equipment.yml`,
+  `packages/shared/data/equipment.json` мержатся с overlay
+  `packages/shared/data/overrides/equipment.yml`,
   каждая запись получает `_meta.overlayFields`, `_meta.overlayUpdatedAt`,
   `_meta.overlaySource` для UI-подсветки уточнённых полей.
 
@@ -29,18 +32,18 @@ description: |
   CSS-класс даёт бесплатно и группу верхнего уровня (`family`), и
   подтип (`subtype`). Обнаружено 7 подтипов на 4 семьи (см. schema).
 
-  Overlay `data/overrides/equipment.yml` синкается из Google Sheets
+  Overlay `packages/shared/data/overrides/equipment.yml` синкается из Google Sheets
   (лист `equipment`) через `parser--google-sheets`. Через overlay можно
   добавлять и полностью новые сущности — merger заводит запись, даже
-  если ключа нет в parsed. Схема — TS-типы в `apps/web/src/types/equipment.ts`.
+  если ключа нет в parsed. Схема — TS-типы в `packages/shared/src/types/equipment.ts`.
 
 source_files:
-  parsed: data/equipment.json
-  overlay: data/overrides/equipment.yml
-  merged: .build/data/equipment.json # build-time
+  parsed: packages/shared/data/equipment.json
+  overlay: packages/shared/data/overrides/equipment.yml
+  generated: packages/shared/src/generated/equipment.ts # committed, as const satisfies readonly Equipment[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/equipment.ts # специфичный резолвер
-  types: apps/web/src/types/equipment.ts
+  types: packages/shared/src/types/equipment.ts
 
 wiki_source:
   root_page_ids: [3682, 3657, 3106, 3108]
@@ -79,7 +82,7 @@ schema:
     - sellPrice # { bonds?, regls? }
     - craftFromBlueprints # список названий чертежей
     - description
-    - iconPath # data/icons/equipment/<key>.webp
+    - iconPath # packages/shared/data/icons/equipment/<key>.webp
     - wikiUrl
   subtypes:
     - key: computer
@@ -150,8 +153,10 @@ behaviors:
 
 verified_note: |
   Data-слой закрыт 2026-07-13: parser-wiki собрал 173 записи, build-data
-  мержит parsed + overlay в `.build/data/equipment.json`, стор
-  `apps/web/src/stores/equipment/store.ts` читает merged JSON. UI-раздроб на 7
+  мержит parsed + overlay в generated-модуль
+  `packages/shared/src/generated/equipment.ts` (`as const satisfies readonly
+  Equipment[]`), стор `apps/web/src/stores/equipment/store.ts` импортирует
+  типизированный const без каста. UI-раздроб на 7
   view (chips/shields/armour/accumulators/reactors/drills/cargos)
   реализован: единый store, общие карточные компоненты
   `apps/web/src/components/catalogs/equipment/`, 7 тонких обёрток над

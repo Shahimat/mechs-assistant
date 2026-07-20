@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Ore } from '@/types/ore';
-import oreData from '@build/data/ore.json';
+import { ore as oreData, type Ore } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface OreState {
-  ore: Ore[];
+  ore: readonly Ore[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -34,7 +33,7 @@ export const useOreStore = create<OreState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            ore: oreData as Ore[],
+            ore: oreData,
             isLoading: false,
             error: null,
           });

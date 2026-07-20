@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { EquipmentCard } from './EquipmentCard';
-import type { Equipment } from '@/types/equipment';
+import type { Equipment } from '@mechs/shared';
 import { SortableWrapper } from './SortableEquipmentCard.styles';
 
 interface SortableEquipmentCardProps {

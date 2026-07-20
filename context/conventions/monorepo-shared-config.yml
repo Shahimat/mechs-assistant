@@ -5,7 +5,7 @@ rule: |
   `package-lock.json` в корне на весь монорепо; у подпроектов своего
   lockfile нет. Подпроекты: `apps/web` (@mechs/web, публичный SPA),
   `apps/cop` (@mechs/cop, Tauri-десктоп COP), `packages/shared`
-  (@mechs/shared, скаффолд общего слоя).
+  (@mechs/shared, общий слой — владелец data-слоя).
 
   Конкретика:
 
@@ -44,6 +44,36 @@ rule: |
     `apps/cop/src/generated/phash-index.json`, скрипт
     `apps/cop/scripts/build-phash-index.mjs` запускается корневым
     `npm run build:phash`).
+
+  **Data-слой принадлежит `@mechs/shared`.** Источник данных (parsed
+  `*.json` + `overrides/*.yml` из Sheets + иконки) лежит в
+  `packages/shared/data/`; рукописные типы каталогов — в
+  `packages/shared/src/types/`; merged-слой — в
+  `packages/shared/src/generated/*.ts`. Оба приложения (`apps/web`,
+  `apps/cop`) потребляют данные и типы ТОЛЬКО через пакет
+  `@mechs/shared`, ни одно не владеет данными. Конкретика:
+
+  - **Генерация merged — коммиченные TS-модули, не JSON.** `build:data`
+    (скрипт в корне, пути-константы указывают в shared) эмитит на каждый
+    каталог модуль вида
+    `export const <slug> = [...] as const satisfies readonly T[]`.
+    `as const` поднимает литеральные ключи в тип (union реальных ключей
+    сущностей — можно адресовать конкретный меха по ключу с
+    автокомплитом); `satisfies` замыкает данные на рукописный тип из
+    `src/types`. Прежний gitignored merged-JSON-слой и его web-alias
+    упразднены — их заменили коммиченные модули
+    `packages/shared/src/generated/*.ts` под пакетом `@mechs/shared`.
+
+  - **Валидация — строго build-time, без рантайм-валидаторов.** Гейт =
+    `tsc` пакета shared: при рассинхроне merged-данных и типа `satisfies`
+    роняет сборку. Zod / рантайм-схемы отвергнуты явно (не нужен рантайм
+    для гарантии формы данных).
+
+  - **Generated коммитится (осознанный «вариант 2»).** `src/generated/*.ts`
+    версионируются в git — шум в диффах при ресинке Sheets в обмен на
+    жёсткую фиксацию и независимую сборку shared (артефакт подкачивается
+    приложениями без повторного прогона merge). Детерминированность —
+    от версионируемых входов (parsed + overlay), как у phash-индекса.
 
   Root `package.json` держит data-pipeline тулинг (tsx, cheerio,
   googleapis, sharp, js-yaml, dotenv) + оркестрирующие скрипты

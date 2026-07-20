@@ -10,9 +10,11 @@ description: |
   ammo. Тянется по обкатанному конвейеру `parser--wiki` +
   `parser--google-sheets` + `build-data` merger.
 
-  В zustand-стор импортируется merged JSON (`@build/data/items.json`)
-  — массив объектов `Item`. Merged JSON генерируется build-time
-  скриптом `scripts/build-data`.
+  В zustand-стор импортируется типизированный const `itemsData: readonly
+  Item[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/items.ts`) — массив объектов `Item`
+  без каста. Generated-модуль эмитится build-time скриптом
+  `scripts/build-data`.
 
   Первичный источник — корневая страница вики `?page_id=3111`
   («Используемые»), которая ссылается на 7 подстраниц-категорий (одна
@@ -38,17 +40,17 @@ description: |
   UI-карточка показывает «главный» stat по subtype, детализация —
   все имеющиеся.
 
-  Overlay `data/overrides/items.yml` синкается из Google Sheets (лист
+  Overlay `packages/shared/data/overrides/items.yml` синкается из Google Sheets (лист
   `items`) через `parser--google-sheets`. Схема — TS-типы в
-  `apps/web/src/types/item.ts`.
+  `packages/shared/src/types/item.ts`.
 
 source_files:
-  parsed: data/items.json
-  overlay: data/overrides/items.yml
-  merged: .build/data/items.json # build-time
+  parsed: packages/shared/data/items.json
+  overlay: packages/shared/data/overrides/items.yml
+  generated: packages/shared/src/generated/items.ts # committed, as const satisfies readonly Item[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/items.ts
-  types: apps/web/src/types/item.ts
+  types: packages/shared/src/types/item.ts
 
 wiki_source:
   root_page_id: 3111 # оглавление «Используемые»
@@ -89,7 +91,7 @@ schema:
     - sellPrice # { bonds?, regls? } — у части паков может отсутствовать
     - craftFromBlueprints # список названий чертежей
     - description
-    - iconPath # data/icons/items/<key>.webp
+    - iconPath # packages/shared/data/icons/items/<key>.webp
     - wikiUrl
   subtypes:
     - key: pack

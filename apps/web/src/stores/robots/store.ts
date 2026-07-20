@@ -1,14 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Robot } from '@/types/robot';
-// Merged JSON (parsed + overrides + _meta), генерируется scripts/build-data
-// перед rspack build. Alias `@build` см. rspack.config.js / tsconfig.json.
-import robotsData from '@build/data/robots.json';
+import { robots as robotsData, type Robot } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface RobotsState {
-  robots: Robot[];
+  robots: readonly Robot[];
   favorites: string[];
   /** Флаг: гидратация из IndexedDB завершена (успешно или пусто). */
   _persistHydrated: boolean;
@@ -37,7 +34,7 @@ export const useRobotsStore = create<RobotsState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            robots: robotsData as Robot[],
+            robots: robotsData,
             isLoading: false,
             error: null,
           });

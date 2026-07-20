@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, CircularProgress, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useRobotsStore } from '@/stores/robots/store';
-import type { Robot } from '@/types/robot';
+import type { Robot, RobotType } from '@mechs/shared';
 import { CatalogHeader } from '@/components/catalog/CatalogHeader';
 import { CatalogSection } from '@/components/catalog/CatalogSection';
 import { CatalogGrid } from '@/components/catalog/CatalogGrid';
@@ -20,9 +20,7 @@ import { RobotCard } from './RobotCard';
 import { RobotDetail } from './RobotDetail';
 import { SortableRobotCard } from './SortableRobotCard';
 
-type MechType = 'боец' | 'транспортник' | 'добытчик' | 'разведчик';
-
-const TYPE_OPTIONS: Array<{ value: MechType; label: string }> = [
+const TYPE_OPTIONS: Array<{ value: RobotType; label: string }> = [
   { value: 'боец', label: 'Боец' },
   { value: 'транспортник', label: 'Транспорт' },
   { value: 'добытчик', label: 'Добытчик' },
@@ -56,12 +54,12 @@ export function MechsCatalog() {
     }
   }, [robots.length, isLoading, initializeRobots]);
 
-  const typeFilter = useTypeFilter<MechType>();
+  const typeFilter = useTypeFilter<RobotType>();
   const level = useLevelRangeFilter({ items: robots, getLevel: getRobotLevel });
   const favoritesSet = useMemo(() => new Set(favorites), [favorites]);
 
   const commonlyFiltered = useMemo(() => {
-    return robots.filter((r) => typeFilter.matches(r.type as MechType) && level.matches(r));
+    return robots.filter((r) => typeFilter.matches(r.type) && level.matches(r));
   }, [robots, typeFilter, level]);
 
   const { favoriteRobots, otherRobots } = useMemo(() => {
@@ -142,7 +140,7 @@ export function MechsCatalog() {
           <FilterLabel>Тип:</FilterLabel>
           <ToggleButtonGroup
             value={typeFilter.selected}
-            onChange={(_, next: MechType[]) => typeFilter.setSelected(next)}
+            onChange={(_, next: RobotType[]) => typeFilter.setSelected(next)}
             size="small"
             aria-label="Тип меха"
           >

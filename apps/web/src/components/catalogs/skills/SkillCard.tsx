@@ -1,7 +1,7 @@
 import { memo, useState, type MouseEvent } from 'react';
 import { CardActionArea, CardContent, Chip } from '@mui/material';
 import { StarBorder } from '@mui/icons-material';
-import type { Skill } from '@/types/skill';
+import type { Skill } from '@mechs/shared';
 import { isOverlaidField } from '@/utils/overlay';
 import { resolveIconUrl } from '@/utils/icons';
 import { OverlayBadge } from '@/components/catalog/OverlayBadge';

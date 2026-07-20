@@ -1,4 +1,4 @@
-import type { BlueprintCategory } from '@/types/blueprint';
+import type { BlueprintCategory } from '@mechs/shared';
 
 /** Русские подписи для category — используются в chip'е карточки/детали
  *  и в лейблах toggle-кнопок фильтра. */

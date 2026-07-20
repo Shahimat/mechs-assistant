@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Ammo } from '@/types/ammo';
-import ammoData from '@build/data/ammo.json';
+import { ammo as ammoData, type Ammo } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface AmmoState {
-  ammo: Ammo[];
+  ammo: readonly Ammo[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -35,7 +34,7 @@ export const useAmmoStore = create<AmmoState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            ammo: ammoData as Ammo[],
+            ammo: ammoData,
             isLoading: false,
             error: null,
           });

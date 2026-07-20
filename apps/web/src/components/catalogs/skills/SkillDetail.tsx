@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, IconButton, Typography, Divider, Chip } from '@mui/material';
 import { Close } from '@mui/icons-material';
-import type { Skill } from '@/types/skill';
+import type { Skill } from '@mechs/shared';
 import { isOverlaidField } from '@/utils/overlay';
 import { resolveIconUrl } from '@/utils/icons';
 import { OverlayBadge } from '@/components/catalog/OverlayBadge';

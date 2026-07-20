@@ -1,20 +1,22 @@
-import weaponsData from '@build/data/weapons.json';
-import equipmentData from '@build/data/equipment.json';
-import componentsData from '@build/data/components.json';
-import itemsData from '@build/data/items.json';
-import oreData from '@build/data/ore.json';
-import lootData from '@build/data/loot.json';
-import ammoData from '@build/data/ammo.json';
-import robotsData from '@build/data/robots.json';
-import blueprintsData from '@build/data/blueprints.json';
+import {
+  weapons as weaponsData,
+  equipment as equipmentData,
+  components as componentsData,
+  items as itemsData,
+  ore as oreData,
+  loot as lootData,
+  ammo as ammoData,
+  robots as robotsData,
+  blueprints as blueprintsData,
+} from '@mechs/shared';
 
 /**
  * Единый lookup имени сущности по (catalog, key) для UI-компонентов,
  * которые показывают ссылки между каталогами (напр. blueprints:
  * producesKey/producesCatalog и ingredients[].{key,catalog}).
  *
- * Собирается один раз при первом обращении — тянет уже подгруженные
- * @build/data/*.json (те же импорты, что у сторов, дедуп на уровне
+ * Собирается один раз при первом обращении — тянет merged-generated
+ * данные из @mechs/shared (те же импорты, что у сторов, дедуп на уровне
  * bundler'а).
  */
 
@@ -26,16 +28,16 @@ interface CatalogEntry {
   subtype?: string;
 }
 
-const CATALOG_SOURCES: Record<string, CatalogEntry[]> = {
-  weapons: weaponsData as CatalogEntry[],
-  equipment: equipmentData as CatalogEntry[],
-  components: componentsData as CatalogEntry[],
-  items: itemsData as CatalogEntry[],
-  ore: oreData as CatalogEntry[],
-  loot: lootData as CatalogEntry[],
-  ammo: ammoData as CatalogEntry[],
-  robots: robotsData as CatalogEntry[],
-  blueprints: blueprintsData as CatalogEntry[],
+const CATALOG_SOURCES: Record<string, readonly CatalogEntry[]> = {
+  weapons: weaponsData,
+  equipment: equipmentData,
+  components: componentsData,
+  items: itemsData,
+  ore: oreData,
+  loot: lootData,
+  ammo: ammoData,
+  robots: robotsData,
+  blueprints: blueprintsData,
 };
 
 let cache: Map<string, CatalogEntry> | null = null;
@@ -86,7 +88,7 @@ let blueprintNameCache: Map<string, string> | null = null;
 
 function buildBlueprintNameCache(): Map<string, string> {
   const map = new Map<string, string>();
-  for (const bp of blueprintsData as CatalogEntry[]) {
+  for (const bp of blueprintsData) {
     if (bp.name) map.set(bp.name.trim().toLowerCase(), bp.key);
   }
   return map;

@@ -123,7 +123,7 @@ npm run sync:sheets
 Ожидание:
 
 - Скрипт читает лист `mechs` из таблицы.
-- Пишет `data/overrides/mechs.yml` в репо.
+- Пишет `packages/shared/data/overrides/mechs.yml` в репо.
 - Ничего не ломает в других файлах.
 - Если ключ не найден или доступа нет — сообщает понятной ошибкой.
 

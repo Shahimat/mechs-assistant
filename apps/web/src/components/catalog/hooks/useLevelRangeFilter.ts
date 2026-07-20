@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 
 interface UseLevelRangeArgs<T> {
-  items: T[];
+  items: readonly T[];
   getLevel: (item: T) => number | null | undefined;
   defaultRange?: [number, number];
 }

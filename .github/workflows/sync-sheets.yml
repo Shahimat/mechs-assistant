@@ -43,10 +43,13 @@ jobs:
           # parser-google-sheets читает GSHEETS_SA_KEY (не GSHEETS_SA_KEY_PATH) — JSON строкой из secret.
           npm run sync:sheets
 
+      - name: Rebuild merged data
+        run: npm run build:data
+
       - name: Commit overrides
         id: commit
         run: |
-          git add data/overrides/
+          git add packages/shared/data/overrides/ packages/shared/src/generated/
           if git diff --cached --quiet; then
             echo "Изменений нет"
             echo "committed=false" >> "$GITHUB_OUTPUT"

@@ -153,7 +153,7 @@ jobs:
           body: |
             Автоматический sync из вики `new.mechs.su`.
 
-            Проверить diff по `data/robots.json`, `data/icons/mechs/`.
+            Проверить diff по `packages/shared/data/robots.json`, `packages/shared/data/icons/mechs/`.
             Сверить количество мехов с калькулятором:
             `curl -sSL https://new.mechs.su/cms/wp-content/uploads/mechsearth/calc/mechs.txt | wc -l`
           commit-message: 'sync: wiki data update'
@@ -201,7 +201,7 @@ jobs:
 
       - name: Commit overrides
         run: |
-          git add data/overrides/
+          git add packages/shared/data/overrides/ packages/shared/src/generated/
           git commit -m "sync: overrides from Google Sheets ($(date -u +%Y-%m-%dT%H:%M:%SZ))" || echo "nothing to commit"
           git push
 ```
@@ -334,7 +334,7 @@ tokens**, положить в **Secrets → Actions** как `MERGE_PAT`.
 1. **Actions → sync-wiki → Run workflow**.
 2. Дождись прогона (2-3 минуты).
 3. Открой **Pull requests** — должен появиться PR от бота.
-4. Просмотри diff `data/robots.json`, `data/icons/mechs/`.
+4. Просмотри diff `packages/shared/data/robots.json`, `packages/shared/data/icons/mechs/`.
 5. Убедись что количество мехов близко к калькулятору
    (`curl -sSL https://new.mechs.su/cms/wp-content/uploads/mechsearth/calc/mechs.txt | wc -l`).
 6. Если ок — merge PR. `deploy` запустится автоматически.
@@ -344,7 +344,7 @@ tokens**, положить в **Secrets → Actions** как `MERGE_PAT`.
 
 1. **Actions → sync-sheets → Run workflow**.
 2. Проверь commit-history — новый commit от `mechs-sync-bot` в
-   `data/overrides/*.yml`.
+   `packages/shared/data/overrides/*.yml`.
 3. `deploy` запустится автоматически по push.
 
 ### Deploy (автомат)

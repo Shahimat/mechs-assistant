@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Dialog, DialogContent, IconButton, Typography, Divider, Chip } from '@mui/material';
 import { Close } from '@mui/icons-material';
-import type { Item, LootDrop } from '@/types/item';
-import type { Price } from '@/types/common';
+import type { Item, LootDrop } from '@mechs/shared';
+import type { Price } from '@mechs/shared';
 import { isOverlaidField, isOverlaidPathOrChildren } from '@/utils/overlay';
 import { resolveIconUrl } from '@/utils/icons';
 import { OverlayBadge } from '@/components/catalog/OverlayBadge';

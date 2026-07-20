@@ -13,7 +13,7 @@ namespaces:
     description: Данные игровых каталогов, парсеры (wiki + Google Sheets), build-time merger.
     entities:
       - id: data--robots-catalog
-        one_liner: Каталог мехов (parsed data/robots.json + overlay data/overrides/robots.yml → merged .build/data/robots.json → типы Robot). Пилот-каталог MVP1 — закрыт 2026-07-12.
+        one_liner: Каталог мехов (parsed packages/shared/data/robots.json + overlay packages/shared/data/overrides/robots.yml → generated packages/shared/src/generated/robots.ts `as const satisfies readonly Robot[]`). Пилот-каталог MVP1 — закрыт 2026-07-12.
       - id: data--weapons-catalog
         one_liner: Каталог вооружения — 323 записи, 16 CSS-категорий (bullet/missile/mortar/…/laser/repair/faser/empp). Раскатан 2026-07-13, transformsFrom (цепочка преобразований) добавлен 2026-07-14; фильтр по category, не по склеенному group.
       - id: data--equipment-catalog
@@ -35,22 +35,22 @@ namespaces:
       - id: data--skills-catalog
         one_liner: 'Каталог навыков и умений — 12 записей из wiki 2902/2905, полу-ручной парсер (SKILL_ENTRIES захардкожен, description/perStatPercent из HTML). В MVP1 только справочный слой; модель модификаторов — отдельная сущность data--skill-modifiers перед MVP2.'
       - id: data--todo-list
-        one_liner: 'Meta-каталог задач разработки — публичный TODO-список ассистента (не игровые данные). Sheet-only источник: лист `todo` в overlay-spreadsheet, dropdown-validation на priority/status, sync через тот же parser-google-sheets → data/overrides/todos.yml → merged JSON.'
+        one_liner: 'Meta-каталог задач разработки — публичный TODO-список ассистента (не игровые данные). Sheet-only источник: лист `todo` в overlay-spreadsheet, dropdown-validation на priority/status, sync через тот же parser-google-sheets → packages/shared/data/overrides/todos.yml → generated packages/shared/src/generated/todos.ts.'
       - id: parser--wiki
-        one_liner: Универсальный js/ts-парсер вики new.mechs.su — один скрипт с конфигом каталогов, коммитит JSON и иконки в data/ основного репо.
+        one_liner: Универсальный js/ts-парсер вики new.mechs.su — один скрипт с конфигом каталогов, коммитит parsed-JSON и иконки в packages/shared/data/.
       - id: parser--google-sheets
-        one_liner: Синк из Google Sheets в data/overrides/*.yml — тянет overlay через Sheets API v4, авто-кэш в репе. Расширен 2026-07-14 обработкой листа `todo` (meta-каталог задач разработки).
+        one_liner: Синк из Google Sheets в packages/shared/data/overrides/*.yml — тянет overlay через Sheets API v4, авто-кэш в репе. Расширен 2026-07-14 обработкой листа `todo` (meta-каталог задач разработки).
     behaviors:
       - id: data--robots-catalog-loaded-from-json
-        one_liner: Каталог мехов загружается из data/robots.json при инициализации стора.
+        one_liner: Каталог мехов загружается из @mechs/shared (generated robots) при инициализации стора.
       - id: data--robots-catalog-schema-typed
         one_liner: Каждая запись robots.json соответствует типу Robot (TS strict).
       - id: data--weapons-catalog-loaded-from-json
-        one_liner: Каталог оружия загружается из merged .build/data/weapons.json при инициализации стора.
+        one_liner: Каталог оружия загружается из @mechs/shared (generated weapons) при инициализации стора.
       - id: data--weapons-catalog-schema-typed
         one_liner: Каждая запись weapons.json соответствует типу Weapon (TS strict), включая опциональный transformsFrom.
       - id: data--equipment-catalog-loaded-from-json
-        one_liner: Каталог оборудования загружается из merged .build/data/equipment.json при инициализации стора.
+        one_liner: Каталог оборудования загружается из @mechs/shared (generated equipment) при инициализации стора.
       - id: data--equipment-catalog-schema-typed
         one_liner: Каждая запись equipment.json соответствует типу Equipment (TS strict).
 
@@ -149,7 +149,7 @@ namespaces:
       - id: view--cargos-catalog-opens-detail-on-click
         one_liner: Клик по карточке трюма открывает EquipmentDetail.
       - id: data--ammo-catalog-loaded-from-json
-        one_liner: Каталог боезапасов загружается из merged .build/data/ammo.json при инициализации стора.
+        one_liner: Каталог боезапасов загружается из @mechs/shared (generated ammo) при инициализации стора.
       - id: data--ammo-catalog-schema-typed
         one_liner: Каждая запись ammo.json соответствует типу Ammo (TS strict).
       - id: view--ammo-catalog-renders-cards-grid
@@ -157,7 +157,7 @@ namespaces:
       - id: view--ammo-catalog-opens-detail-on-click
         one_liner: Клик по карточке боезапаса открывает детализацию (AmmoDetail).
       - id: data--items-catalog-loaded-from-json
-        one_liner: Каталог предметов загружается из merged .build/data/items.json при инициализации стора.
+        one_liner: Каталог предметов загружается из @mechs/shared (generated items) при инициализации стора.
       - id: data--items-catalog-schema-typed
         one_liner: Каждая запись items.json соответствует типу Item (TS strict), включая subtype='upgrade' и overlay-поле providesSkill { skillKey, value }.
       - id: view--items-catalog-renders-cards-grid
@@ -165,7 +165,7 @@ namespaces:
       - id: view--items-catalog-opens-detail-on-click
         one_liner: Клик по карточке предмета открывает детализацию (ItemDetail).
       - id: data--ore-catalog-loaded-from-json
-        one_liner: Каталог руды загружается из merged .build/data/ore.json при инициализации стора.
+        one_liner: Каталог руды загружается из @mechs/shared (generated ore) при инициализации стора.
       - id: data--ore-catalog-schema-typed
         one_liner: Каждая запись ore.json соответствует типу Ore (TS strict).
       - id: view--ore-catalog-renders-cards-grid
@@ -173,7 +173,7 @@ namespaces:
       - id: view--ore-catalog-opens-detail-on-click
         one_liner: Клик по карточке руды открывает детализацию (OreDetail).
       - id: data--components-catalog-loaded-from-json
-        one_liner: Каталог компонентов загружается из merged .build/data/components.json при инициализации стора.
+        one_liner: Каталог компонентов загружается из @mechs/shared (generated components) при инициализации стора.
       - id: data--components-catalog-schema-typed
         one_liner: Каждая запись components.json соответствует типу Component (TS strict).
       - id: view--components-catalog-renders-cards-grid
@@ -181,7 +181,7 @@ namespaces:
       - id: view--components-catalog-opens-detail-on-click
         one_liner: Клик по карточке компонента открывает детализацию (ComponentDetail).
       - id: data--loot-catalog-loaded-from-json
-        one_liner: Каталог лута загружается из merged .build/data/loot.json при инициализации стора.
+        one_liner: Каталог лута загружается из @mechs/shared (generated loot) при инициализации стора.
       - id: data--loot-catalog-schema-typed
         one_liner: Каждая запись loot.json соответствует типу Loot (TS strict).
       - id: view--loot-catalog-renders-cards-grid
@@ -189,7 +189,7 @@ namespaces:
       - id: view--loot-catalog-opens-detail-on-click
         one_liner: Клик по карточке лута открывает детализацию (LootDetail).
       - id: data--skills-catalog-loaded-from-json
-        one_liner: Каталог навыков загружается из merged .build/data/skills.json при инициализации стора.
+        one_liner: Каталог навыков загружается из @mechs/shared (generated skills) при инициализации стора.
       - id: data--skills-catalog-schema-typed
         one_liner: Каждая запись skills.json соответствует типу Skill (TS strict).
       - id: view--skills-catalog-renders-cards-grid
@@ -197,9 +197,9 @@ namespaces:
       - id: view--skills-catalog-opens-detail-on-click
         one_liner: Клик по карточке навыка открывает детализацию (SkillDetail).
       - id: data--blueprints-catalog-loaded-from-json
-        one_liner: Каталог чертежей загружается из merged .build/data/blueprints.json при инициализации стора.
+        one_liner: Каталог чертежей загружается из @mechs/shared (generated blueprints) при инициализации стора.
       - id: data--todo-list-loaded-from-json
-        one_liner: TODO-список загружается из merged .build/data/todos.json при инициализации useTodosStore.
+        one_liner: TODO-список загружается из @mechs/shared (generated todos) при инициализации useTodosStore.
       - id: data--todo-list-schema-typed
         one_liner: Каждая запись todos.json соответствует типу Todo (TS strict); priority/status — строгие enum, валидированные dropdown'ом в Sheets.
       - id: data--blueprints-catalog-schema-typed
@@ -245,9 +245,11 @@ namespaces:
       - id: other--cop-native-bridge
         one_liner: 'Rust-часть Tauri COP — 17 команд (list_windows, capture_window без фокуса, find_inventory_corner, debug_visualize_corner, write_file_base64, find_latest_game, launch_game async, close_all_games taskkill, list_game_windows/launch_and_arrange раскладка окон, read/write/restore/strip_registration UserDefault.xml + open_game_folder, start/stop_mouse_remap WH_MOUSE_LL Windows-only) + плагины global-shortcut/store/updater/process/dialog.'
       - id: parser--inventory
-        one_liner: 'Клиентский pipeline распознавания скрина инвентаря → Recognized[]: угол рамки (Rust) → сетка GridConfig (48/3/4) → pHash иконки + OCR цифры (tesseract) по ячейкам → дедуп серии; pHash-индекс 1025 иконок из data/icons/.'
+        one_liner: 'Клиентский pipeline распознавания скрина инвентаря → Recognized[]: угол рамки (Rust) → сетка GridConfig (48/3/4) → pHash иконки + OCR цифры (tesseract) по ячейкам → дедуп серии; pHash-индекс 1025 иконок из packages/shared/data/icons/.'
       - id: view--inventory-parser
         one_liner: 'Feature-view парсера (features/inventory-parser/InventoryParserView.tsx) — оркестратор: целевое окно, настройки сетки, capture-оверлей (рамка+сетка), диагностика-ZIP, таблица результата, список окон; 3 глобальных хоткея. Plain React+CSS, без MUI/router; первый таб cop-shell.'
+      - id: view--cop-raid-calculator
+        one_liner: 'Калькулятор рейда — второй таб COP (после Главной), дележка лута/валют после совместных рейдов. Ростер ников в tauri-store, старт со снимком бон/реглов (скип по валюте), ручной keyboard-first ввод инвентаря 3×5 с запоминанием координат ячеек, поштучное деление + остаток, ручной помощник торговли (реплика с подсветкой/затемнением). Нативная автоматика и передача остатка в склад — задачи следом. Спека есть, реализация — фаза feat, блокер: data-слой в @mechs/shared.'
     behaviors:
       - id: layout--cop-shell-switches-active-tab
         one_liner: Клик по icon-табу переключает activeTab-стейт; неактивные вью не размонтируются (keep-mounted) — session-state сохраняется.
@@ -275,6 +277,14 @@ namespaces:
         one_liner: recognizePage → угол рамки → сетка ячеек → pHash+OCR → Recognized[]; пустой слот скип, confidence<0.6 → unresolved; серия дедупится.
       - id: view--inventory-parser-registers-global-hotkeys
         one_liner: App регистрирует Alt+Q / Alt+Shift+Q / Alt+Ctrl+Shift+Q через global-shortcut, живые handler'ы в ref, unregisterAll до/после.
+      - id: view--cop-raid-calculator-starts-raid-with-roster-and-currency
+        one_liner: Ввод нового ника персистит ростер в tauri-store; старт = выбор произвольного N ников → модалка снимка текущих бон/реглов (каждая валюта скипается отдельно). verified:false (спека).
+      - id: view--cop-raid-calculator-enters-inventory-manually
+        one_liner: Двухзонный keyboard-first ввод инвентаря 3×5 — предмет+количество за ячейкой с её позицией, скип пустых/мех-специфичных, обход слева→направо/сверху→вниз/страницы. verified:false (спека).
+      - id: view--cop-raid-calculator-divides-loot-and-currency
+        one_liner: Делимый лут floor(qty/N) + неделимый хвост в остаток; валюта по дельте снимков без остатка (округление в пользу запустившего); финальный экран «кому сколько + остаток лута». verified:false (спека).
+      - id: view--cop-raid-calculator-guides-manual-trade
+        one_liner: Реплика инвентаря 3×5 с пейджами на получателя — подсветка ячеек к переносу по запомненным координатам + затемнение остального; перенос вручную. verified:false (спека).
 
 # Атомарные conventions — кросс-namespace, читаются по релевантности задачи.
 # Соответствие «правка → convention» самоочевидно из ключа (rspack.yml
@@ -303,7 +313,7 @@ conventions:
   - key: cop-stack
     one_liner: COP (apps/cop) на plain React+CSS без MUI/Zustand/router, персист tauri-store; конвенции styling/mui/theme-colors/zustand описывают web и на COP не распространяются.
   - key: data-overlay
-    one_liner: Overlay для гибридных data-сущностей — data/overrides/<catalog>.yml поверх parsed-JSON, merge при build-time.
+    one_liner: Overlay для гибридных data-сущностей — packages/shared/data/overrides/<catalog>.yml поверх parsed-JSON, merge при build-time.
   - key: entity-naming
     one_liner: Именование entities с префиксом `<type>--` (view/data/parser/other), наследуется в behaviors.
   - key: interactive-stability
@@ -323,7 +333,7 @@ conventions:
   - key: todo-split
     one_liner: Две системы задач — структура целей (dev/internal, goals.yaml + goal--<key>.yaml) и Sheets `todo`/страница /todo (product-facing, transparency). Не смешивать. Агент читает обе при report-сценариях.
   - key: monorepo-shared-config
-    one_liner: npm workspaces — единый root package-lock.json + .npmrc, npm ci из корня ставит все apps/*; общий tsconfig.base.json через extends; тяжёлый build-time (Sharp) только в root.
+    one_liner: npm workspaces — единый root package-lock.json + .npmrc, npm ci из корня ставит все apps/*; общий tsconfig.base.json через extends; тяжёлый build-time (Sharp) только в root; @mechs/shared — владелец data-слоя (source в packages/shared/data/, типы в src/types/, merged-generated `as const satisfies` в src/generated/, оба приложения потребляют через пакет, валидация build-time через tsc).
   - key: mui-imports
     one_liner: Именованные импорты MUI из корня пакета для tree-shaking.
   - key: openness

@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Skill } from '@/types/skill';
-import skillsData from '@build/data/skills.json';
+import { skills as skillsData, type Skill } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface SkillsState {
-  skills: Skill[];
+  skills: readonly Skill[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -34,7 +33,7 @@ export const useSkillsStore = create<SkillsState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            skills: skillsData as Skill[],
+            skills: skillsData,
             isLoading: false,
             error: null,
           });

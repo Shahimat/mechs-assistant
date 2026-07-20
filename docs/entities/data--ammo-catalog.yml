@@ -8,11 +8,14 @@ description: |
   каталог MVP1 после мехов, weapons и equipment. Тянется по обкатанному
   конвейеру `parser--wiki` + `parser--google-sheets` + `build-data` merger.
 
-  В zustand-стор импортируется merged JSON (`@build/data/ammo.json`) —
-  массив объектов `Ammo`. Merged JSON генерируется build-time скриптом
-  `scripts/build-data`: parsed-данные `data/ammo.json` мержатся с overlay
-  `data/overrides/ammo.yml`, каждая запись получает `_meta.overlayFields`
-  / `_meta.overlayUpdatedAt` / `_meta.overlaySource`.
+  В zustand-стор импортируется типизированный const `ammoData: readonly
+  Ammo[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/ammo.ts`) — массив объектов `Ammo`
+  без каста. Generated-модуль эмитится build-time скриптом
+  `scripts/build-data`: parsed-данные `packages/shared/data/ammo.json`
+  мержатся с overlay `packages/shared/data/overrides/ammo.yml`, каждая
+  запись получает `_meta.overlayFields` / `_meta.overlayUpdatedAt` /
+  `_meta.overlaySource`.
 
   Первичный источник — единственная страница вики `?page_id=3661`
   («Боезапас»). Дочерних страниц нет — контент лежит прямо на 3661.
@@ -38,9 +41,9 @@ description: |
     Гранатомет энрг=launcher-eng, РК=rk, РК энрг=rk-eng, Фазер=faser,
     Эмпп=empp, Запчасти=repair.
 
-  Overlay `data/overrides/ammo.yml` синкается из Google Sheets (лист
+  Overlay `packages/shared/data/overrides/ammo.yml` синкается из Google Sheets (лист
   `ammo`) через `parser--google-sheets`. Схема — TS-типы в
-  `apps/web/src/types/ammo.ts`.
+  `packages/shared/src/types/ammo.ts`.
 
   **Прирост мощности** (`powerBonus`). Каждое описание боеприпаса на
   вики оканчивается на «+N мощности» или «стандартной мощности».
@@ -51,12 +54,12 @@ description: |
   «Ремонт +N».
 
 source_files:
-  parsed: data/ammo.json
-  overlay: data/overrides/ammo.yml
-  merged: .build/data/ammo.json # build-time
+  parsed: packages/shared/data/ammo.json
+  overlay: packages/shared/data/overrides/ammo.yml
+  generated: packages/shared/src/generated/ammo.ts # committed, as const satisfies readonly Ammo[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/ammo.ts
-  types: apps/web/src/types/ammo.ts
+  types: packages/shared/src/types/ammo.ts
 
 wiki_source:
   page_ids: [3661]
@@ -86,7 +89,7 @@ schema:
     - buyPrice # { bonds?, regls? }
     - sellPrice # { bonds?, regls? }
     - description
-    - iconPath # data/icons/ammo/<key>.webp
+    - iconPath # packages/shared/data/icons/ammo/<key>.webp
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge]

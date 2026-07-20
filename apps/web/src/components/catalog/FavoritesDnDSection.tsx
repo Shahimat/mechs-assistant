@@ -17,7 +17,7 @@ import {
 import { FavoritesGrid } from './FavoritesDnDSection.styles';
 
 interface FavoritesDnDSectionProps<T> {
-  items: T[];
+  items: readonly T[];
   getKey: (item: T) => string;
   onReorder: (newKeys: string[]) => void;
   renderCard: (item: T) => ReactNode;

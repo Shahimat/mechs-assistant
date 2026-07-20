@@ -1,5 +1,5 @@
 import type { FilterPair } from '@/components/catalog/hooks/usePairFilter';
-import type { ComponentKind } from '@/types/component';
+import type { ComponentKind } from '@mechs/shared';
 
 /** Русские подписи для kind — используются как в chip'ах, так и в фильтре. */
 export const KIND_LABELS: Record<ComponentKind, string> = {
@@ -13,8 +13,10 @@ const KIND_PAIRS: FilterPair<string>[] = [
   { key: 'composite', label: 'Составной', values: ['composite'] },
 ];
 
+const KIND_LABEL_LOOKUP: Record<string, string> = Object.fromEntries(Object.entries(KIND_LABELS));
+
 function labelFor(kind: string): string {
-  return KIND_LABELS[kind as ComponentKind] ?? kind;
+  return KIND_LABEL_LOOKUP[kind] ?? kind;
 }
 
 export const PAIRS_WITH_LABELS: FilterPair<string>[] = KIND_PAIRS.map((p) => ({

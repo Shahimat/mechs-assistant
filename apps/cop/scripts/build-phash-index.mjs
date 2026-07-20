@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Build-time скрипт: перебирает `data/icons/**\/*.webp` (относительно корня
- * моно-репы), вычисляет 64-битный perceptual hash каждой иконки, пишет
+ * Build-time скрипт: перебирает `packages/shared/data/icons/**\/*.webp`
+ * (относительно корня моно-репы), вычисляет 64-битный perceptual hash каждой иконки, пишет
  * результат в `apps/cop/src/generated/phash-index.json`.
  *
  * ⚠️ Запускается ТОЛЬКО из корня монорепы:
@@ -14,7 +14,7 @@
  * (зависит только от иконок) → сгенерированный JSON коммитится в git,
  * Tauri-build его просто импортирует, Sharp там не нужен.
  *
- * После изменения `data/icons/**\/*.webp` — перегенерь и закоммить
+ * После изменения `packages/shared/data/icons/**\/*.webp` — перегенерь и закоммить
  * новый `phash-index.json`.
  *
  * Алгоритм pHash — классический average-hash по 16×16 grayscale:
@@ -38,7 +38,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const APP_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(APP_ROOT, '../..');
-const ICONS_ROOT = path.join(REPO_ROOT, 'data/icons');
+const ICONS_ROOT = path.join(REPO_ROOT, 'packages/shared/data/icons');
 const OUT_PATH = path.join(APP_ROOT, 'src/generated/phash-index.json');
 
 const HASH_SIDE = 16; // 16×16 = 256 бит, 64 hex-символа

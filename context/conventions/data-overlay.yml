@@ -31,10 +31,10 @@ rule: |
 
   Долгоживущий `parser--google-sheets` (js/ts-скрипт) при запуске тянет
   данные через Sheets API v4 (Service Account key вне репо) и
-  генерирует `data/overrides/<catalog>.yml` в формате:
+  генерирует `packages/shared/data/overrides/<catalog>.yml` в формате:
 
   ```yaml
-  # data/overrides/loot.yml
+  # packages/shared/data/overrides/loot.yml
   # АВТО-СГЕНЕРИРОВАНО из Google Sheets, вручную не редактировать.
   # Правки — в Sheets, следующий синк перезапишет этот файл.
   loot-monster-scrap-t1:
@@ -46,19 +46,23 @@ rule: |
 
   Запускается как часть GitHub Actions workflow `sync-and-deploy.yml`
   (кнопка `workflow_dispatch`, доступна Collaborators), либо локально
-  автором для отладки. Скрипт коммитит изменения `data/overrides/*.yml`
+  автором для отладки. Скрипт коммитит изменения `packages/shared/data/overrides/*.yml`
   в репо от имени sync-бота.
 
-  `data/overrides/*.yml` — **авто-кэш** для build-time. Вручную не
+  `packages/shared/data/overrides/*.yml` — **авто-кэш** для build-time. Вручную не
   редактируется. Правки — только в Sheets, следующий синк перезапишет.
   Файлы в репе нужны, чтобы build не требовал сетевого доступа к Sheets
   каждый раз и чтобы был git-снапшот на каждый коммит.
 
   **Merge при build-time.**
 
-  Скрипт сборки (`scripts/build-data.ts`) читает
-  `data/<catalog>.json` (parsed из вики) и `data/overrides/<catalog>.yml`
-  (overlay из Sheets), мержит их и сохраняет метаинформацию:
+  Скрипт сборки (`scripts/build-data/index.ts`) читает
+  `packages/shared/data/<catalog>.json` (parsed из вики) и
+  `packages/shared/data/overrides/<catalog>.yml` (overlay из Sheets),
+  мержит их и сохраняет метаинформацию (merged-запись — элемент
+  коммиченного TS-модуля `packages/shared/src/generated/<slug>.ts`
+  вида `as const satisfies readonly T[]`, см. convention
+  `monorepo-shared-config`):
 
   ```json
   {
@@ -81,9 +85,9 @@ rule: |
   вики».
 
   **Иконки.** Иконка сущности хранится в основном репо под путём
-  `data/icons/<catalog>/<key>.<ext>`. Если парсер не вытащил иконку
+  `packages/shared/data/icons/<catalog>/<key>.<ext>`. Если парсер не вытащил иконку
   автоматически, редактор присылает автору скриншот игрового экрана —
-  агент обрезает и складывает в `data/icons/`, поле `iconPath` в
+  агент обрезает и складывает в `packages/shared/data/icons/`, поле `iconPath` в
   overrides (или прямо в parsed-JSON) указывает на конечный путь.
 
   **Что живёт в overlay:**
@@ -111,7 +115,7 @@ rule: |
   **Backup Google Sheets.**
 
     - Встроенный: Sheets revision history в UI, откат без настройки.
-    - Неявный: `data/overrides/*.yml` в git — snapshot на каждый синк.
+    - Неявный: `packages/shared/data/overrides/*.yml` в git — snapshot на каждый синк.
     - Программный (опциональный): дампы в `backups/gsheets/*.json`.
       Заводим при инциденте или росте объёма редакторов (задача — в
       goal `infra`).

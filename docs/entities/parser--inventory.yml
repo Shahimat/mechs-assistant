@@ -21,7 +21,7 @@ description: |
     5. `mergeSeries` — дедуп страниц пагинации по (catalog, item_key).
 
   **pHash-индекс.** `scripts/build-phash-index.mjs` (sharp, в root)
-  собирает `data/icons/**/*.webp` → коммиченный
+  собирает `packages/shared/data/icons/**/*.webp` → коммиченный
   `src/generated/phash-index.json` (1025 иконок). Пул матчинга ограничен
   INVENTORY_CATALOGS (ammo, components, equipment, items, loot, ore,
   weapons, blueprints) — сужает false-positive'ы.

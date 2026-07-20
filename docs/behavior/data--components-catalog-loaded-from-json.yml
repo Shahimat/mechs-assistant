@@ -9,8 +9,10 @@ scenarios:
     when: срабатывает `initializeComponents` (через useEffect в корневом
       компоненте `view--components-catalog`)
     then: |
-      состояние стора `components` заполнено массивом из
-      `@build/data/components.json`, `isLoading` = false, `error` = null.
+      состояние стора `components` заполнено типизированным const
+      `componentsData: readonly Component[]` из generated-модуля
+      `packages/shared/src/generated/components.ts` (импорт из
+      `@mechs/shared`), `isLoading` = false, `error` = null.
 
   - given: JSON успешно распарсен, но массив пустой
     when: срабатывает `initializeComponents`
@@ -18,11 +20,11 @@ scenarios:
       `components = []`, view показывает empty state.
 
   - given: при чтении/парсинге JSON выброшена ошибка
-    when: "`initializeComponents` попадает в catch"
+    when: '`initializeComponents` попадает в catch'
     then: |
       `isLoading = false`, `error` = текст ошибки, view показывает error state.
 
 verified: true
-verified_at: 2026-07-14
+verified_at: 2026-07-20
 verified_note: |
-  Проверено чтением кода и прогонами: `apps/web/src/stores/components/store.ts` — `initializeComponents` импортирует `@build/data/components.json` и синхронно ставит `components`, `isLoading=false`, `error=null` через try/catch. `ComponentsCatalog.tsx` вызывает `initializeComponents()` через useEffect при пустом сторе. Merged JSON собирается `scripts/build-data`: `npm run build:data → ✓ components: merged 32 entries (0 with overlay) → .build/data/components.json`. `npm run build`, `tsc --noEmit`, `npm run lint` — зелёные. Empty/error state рендерится Alert-компонентами.
+  Data-слой переехал в `@mechs/shared`: `apps/web/src/stores/components/store.ts` — `initializeComponents` импортирует типизированный const `componentsData: readonly Component[]` из generated-модуля `packages/shared/src/generated/components.ts` (`as const satisfies readonly Component[]`, без каста) и синхронно ставит `components`, `isLoading=false`, `error=null` через try/catch. `ComponentsCatalog.tsx` вызывает `initializeComponents()` через useEffect при пустом сторе. Generated-модуль эмитится `scripts/build-data`: `npm run build:data → ✓ components: merged 32 entries (0 with overlay) → packages/shared/src/generated/components.ts`. Empty/error state рендерится Alert-компонентами. Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

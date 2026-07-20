@@ -10,8 +10,10 @@ description: |
   robot.armor, sellPrice и т.п.) сюда не входит, будет отдельной
   сущностью `data--skill-modifiers` перед MVP2 калькулятора.
 
-  В zustand-стор импортируется merged JSON (`@build/data/skills.json`)
-  — массив объектов `Skill`. Merged JSON генерируется build-time
+  В zustand-стор импортируется типизированный const `skillsData: readonly
+  Skill[]` из generated-модуля `@mechs/shared`
+  (`packages/shared/src/generated/skills.ts`) — массив объектов `Skill`
+  без каста. Generated-модуль эмитится build-time
   скриптом `scripts/build-data`.
 
   **Первичный источник — 2 страницы вики с нестандартной разметкой:**
@@ -30,17 +32,17 @@ description: |
   Ключи стабильны (5 + 7 = 12 сущностей давно определены), overlay
   Sheets — для уточнений description / notes.
 
-  Overlay `data/overrides/skills.yml` синкается из Google Sheets (лист
+  Overlay `packages/shared/data/overrides/skills.yml` синкается из Google Sheets (лист
   `skills`) через `parser--google-sheets`. Схема — TS-типы в
-  `apps/web/src/types/skill.ts`.
+  `packages/shared/src/types/skill.ts`.
 
 source_files:
-  parsed: data/skills.json
-  overlay: data/overrides/skills.yml
-  merged: .build/data/skills.json # build-time
+  parsed: packages/shared/data/skills.json
+  overlay: packages/shared/data/overrides/skills.yml
+  generated: packages/shared/src/generated/skills.ts # committed, as const satisfies readonly Skill[]
   merger: scripts/build-data/index.ts
   parser: scripts/parser-wiki/resolvers/skills.ts
-  types: apps/web/src/types/skill.ts
+  types: packages/shared/src/types/skill.ts
 
 wiki_source:
   page_ids: [2902, 2905]
@@ -60,7 +62,7 @@ schema:
     - affects # `string[]` — семантические ключи полей других каталогов, на которые skill влияет (пока просто теги, runtime-логика — MVP2)
   optional_top_level:
     - perStatPercent # only ability — прирост на 1 стат в процентах (1.5, 0.75)
-    - iconPath # data/icons/skills/<key>.webp — иконки на вики нет, только автор
+    - iconPath # packages/shared/data/icons/skills/<key>.webp — иконки на вики нет, только автор
     - wikiUrl
 
 features_enabled: [json-source, typed-schema, overlay-merge, semi-manual-parser]
