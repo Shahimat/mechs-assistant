@@ -60,6 +60,15 @@ export default defineConfig({
     new rspack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
     }),
+    new rspack.CopyRspackPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, '../../packages/shared/data/icons'),
+          to: 'data/icons',
+          noErrorOnMissing: true,
+        },
+      ],
+    }),
     ...(isDev ? [new ReactRefreshPlugin(), new rspack.ProgressPlugin({})] : []),
   ],
   devServer: {

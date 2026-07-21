@@ -12,7 +12,12 @@ rule: |
       квадратные кнопки), НЕ `prefers-color-scheme`.
     - Иконки — `lucide-react` (line-иконки для фич-табов).
     - Состояние — локальные React-хуки; персист — tauri-store
-      (`settings.json`), НЕ Zustand и НЕ IndexedDB.
+      (`settings.json`), НЕ Zustand и НЕ IndexedDB. Доступ к персисту —
+      через адаптер `apps/cop/src/utils/store.ts` (`createStore`): в Tauri
+      настоящий `LazyStore`, в обычном браузере (`npm run dev` на macOS для
+      быстрой проверки платформенно-независимых фич без Tauri-рантайма) —
+      фолбэк на `localStorage`. Прямой `new LazyStore(...)` остаётся у
+      Windows-only фич Главной, которым браузерный прогон бессмыслен.
     - Навигация — таб-шелл на React-стейте (`activeTab`), react-router
       НЕТ; keep-mounted сохраняет session-state вкладок. См.
       layout--cop-shell.
