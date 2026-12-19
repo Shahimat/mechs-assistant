@@ -1,0 +1,44 @@
+id: apps-web
+path: apps/web/
+summary: Публичный WEB-справочник (SPA) — карточные каталоги игровых сущностей, избранное, плитки навигации; фундамент под калькуляторы.
+entry_points:
+  source: apps/web/src/
+  bootstrap: apps/web/src/index.tsx
+  app: apps/web/src/App.tsx
+  router: apps/web/src/router.tsx
+  theme: apps/web/src/theme.ts
+  layout: apps/web/src/components/layout/
+  pages: apps/web/src/pages/
+  catalog_primitives: apps/web/src/components/catalog/
+  catalog_views: apps/web/src/components/catalogs/
+  tiles: apps/web/src/components/tiles/
+  stores: apps/web/src/stores/
+  persistence_middleware: apps/web/src/stores/indexedDBMiddleware.ts
+  overlay_helpers: apps/web/src/utils/overlay.ts
+  cross_catalog_lookup: apps/web/src/utils/crossCatalogLookup.ts
+  catalog_paths: apps/web/src/utils/catalogPath.ts
+  icon_urls: apps/web/src/utils/icons.ts
+  public: apps/web/public/
+aliases:
+  '@/': apps/web/src/
+  '@img/': apps/web/assets/images/
+  '@raw/': assets/raw/
+notes: |
+  Bootstrap (`index.tsx`): React 19, ThemeProvider с темой MUI v7,
+  QueryClientProvider. `App.tsx` рендерит `<RouterProvider router={router} />`;
+  роутер — createBrowserRouter с basename `/mechs-assistant` в prod и 16 роутами
+  каталогов. Страницы `pages/catalogs/*CatalogPage.tsx` — тонкие обёртки, по
+  одной на каталог.
+
+  Примитивы каталога в `components/catalog/`: Header, Section, Grid,
+  FilterPanel, SearchField, LevelRangeFilter, PairToggleGroup,
+  FavoritesDnDSection, OverlayBadge; кросс-каталожные `IngredientMiniCard`
+  и `BlueprintChipList`; hook'и useSearchFilter, useLevelRangeFilter,
+  useTypeFilter, usePairFilter, useDeepLinkOpen. Карточные view каталогов
+  (mechs, weapons, ammo, items, ore, loot, components, skills, blueprints,
+  оборудование и его подкаталоги) — в `components/catalogs/<slug>/`.
+
+  11 сторов в `stores/<slug>/store.ts` (ammo, blueprints, components,
+  equipment, items, loot, ore, robots, skills, todos, weapons), каждый на
+  отдельной IndexedDB базе. Типы каталогов и данные веб получает из
+  `@mechs/shared`.

@@ -1,0 +1,40 @@
+name: mechs-assistant
+summary: Ассистент игры Мехи.Земля — монорепо: apps/web (публичный WEB-справочник), apps/cop (десктоп-клиент клана на Tauri), packages/shared (общий слой и data-слой).
+stack: [TypeScript strict, React 19, MUI v7, Zustand, Rspack, Jest, Tauri 2, Rust]
+reality: [this-repo]
+namespaces:
+  catalog: Данные игровых каталогов, парсеры (wiki + Google Sheets), build-time merger.
+  ui: Компоненты интерфейса WEB-справочника — app shell, роутинг, плитки, страницы-хабы, каталоги.
+  comparison: Механики сравнения и приоритизации мехов (избранное, будущий боевой калькулятор).
+  persistence: IndexedDB-персистенция состояния Zustand.
+  cop: Десктоп-клиент клана (apps/cop, Tauri) — Rust-мост, pipeline распознавания инвентаря, UI парсера.
+external:
+  official_site: https://new.mechs.su/
+  wiki_robots: https://new.mechs.su/wiki/robots # первичный источник данных мехов и иллюстраций
+  upgrade_calculator: https://new.mechs.su/help/upgrade-robots # референс онлайн-калькулятора прокачки для цели calculator
+  mechs_earth_system: https://github.com/MechsEarth/System # community-база знаний ЕСИ, возможный вторичный источник
+  overlay_spreadsheet: Google Sheets — ID таблицы в env MECHS_OVERLAY_SPREADSHEET_ID и GID листа todo; URL в git не хранится (см. .env.local.example)
+product:
+  audience: Микро-сообщество игры Мехи.Земля — порядка 5 человек, потенциально до 300; приоритет — личное использование автора и узкий круг команды.
+  positioning: Ассистент решений для игроков и кланов (калькулятор прокачки, боевой калькулятор, учёт клановых ресурсов), не «энциклопедия характеристик»; развивается по целям из .oc/goals/.
+sync:
+  index_source: https://raw.githubusercontent.com/Shahimat/ai-prompts/main/prompts/index.yml
+  index_sha: 6166b86fba5876b277e812675b1bddefeb5ca85d70719023231bfb2306a3f4fd
+  contract:
+    key: agent-operational-contract-v2-1
+    synced_sha: e63c0f2b162fbc8cea82e56e8dd5dad93eb3617966ceabc5701d6196df547f6d
+    parts:
+      skills:
+        flow: f2c966594f313afc1f968df0dc2d5912dec1bba5bcb491ff1971de12317a6c97
+        project-docs: c3f9a995d0711c952e59d370ea7d18e49c58f25b1be6c9f3d9bb412272d8446d
+        data-structures: 1a32e10c7fa82d0ee72f0930e4f7649ca747a47ed0c54083b605ff1011e7ff40
+        goals: 4a56305b1a7aaaf26f2ca34889700b6f86b62b3d3a1a12d23d6ba9295ebe4ef8
+        manuals: fd52e4cdb1e11058ee82f043667741ab55696807263ef316b6b24866781c72f8
+        contract-setup: d34bd4d850066023580c10325654dfd157fd61c528b0485f1fd9ffff689e9cc7
+        source-sync: c4cbb12b5e04318207fe0ab69a642a37e21c7ada11b27a966e6ccfd34ffda46f
+        skill-builder: f10aacad9007916160b919528e3045750450a3cca90204bee8bf848cdc79b198
+  external_skills:
+    vercel-react-best-practices: https://github.com/vercel-labs/agent-skills
+    rust-best-practices: https://github.com/apollographql/skills
+    tauri-v2: https://github.com/nodnarbnitram/claude-code-extensions
+  synced_at: 2026-12-20

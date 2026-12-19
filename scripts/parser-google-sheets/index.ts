@@ -225,7 +225,7 @@ async function writeOverrides(outPath: string, sheetName: string, data: Override
   const header =
     `# АВТО-СГЕНЕРИРОВАНО из Google Sheets (лист: ${sheetName})\n` +
     `# Правки — в Sheets, следующий синк перезапишет этот файл.\n` +
-    `# См. context/conventions/data-overlay.yml.\n\n`;
+    `# См. .agents/skills/data-overlay/SKILL.md.\n\n`;
   const body =
     Object.keys(data).length > 0 ? yamlDump(data, { lineWidth: 100, noRefs: true }) : '{}\n';
   await fs.writeFile(outPath, header + body, 'utf-8');

@@ -4,7 +4,7 @@
 WEB-справочник: карточные каталоги с характеристиками, ценами, прокачкой,
 избранным и подсветкой overlay-полей из Google Sheets. `apps/cop` — десктоп-клиент
 клана (Tauri, COP). Дальше — калькулятор прокачки, клановый склад, боевой
-калькулятор (см. `context/views/goals.yaml`).
+калькулятор (см. `.oc/goals/goals.yaml`).
 
 Живой прод (apps/web): https://shahimat.github.io/mechs-assistant/
 
@@ -40,15 +40,16 @@ npm run lint     # eslint
 - `scripts/parser-google-sheets/` — синк overlay из Google Sheets.
 - `scripts/build-data/` — build-time merger `data/*.json` + `data/overrides/*.yml` → `.build/`.
 - `.build/` — merged JSON, импортируется в стор (gitignored).
-- `docs/entities/` — спецификации предметной области.
-- `docs/behavior/` — BDD-описание ожидаемого поведения с полем `verified`.
-- `docs/manuals/` — процедурные ману́алы (setup Google Sheets, GitHub workflow).
-- `context/` — рабочие материалы AI-агента: `project.yml`, `workflow.md`,
-  `conventions/`, `views/goals.yaml` + `views/goal--<key>.yaml`.
-- `CLAUDE.md` — точка входа и порядок чтения для AI-агента.
+- `.oc/` — ядро документации: `project.yml`, `index.yml`, `data/` (структуры
+  данных — спецификации компонентов, их поведение, карта репозитория),
+  `manuals/`, `goals/`.
+- `.agents/skills/` — skills проекта и поставленные из источника: правила
+  работы, загружаемые по триггеру.
+- `AGENTS.md` — точка входа для AI-агента: маршрут чтения и границы проекта.
 
 ## Документация
 
-Проект живёт по модели трёх слоёв (manual / domain / context) — см.
-`CLAUDE.md`. Мануалы для нетривиальных процедур — в `docs/manuals/`
-(`setup-google-sheets.md`, `setup-github-workflow.md`, `setup-safety-hooks.md`).
+Документация проекта открыта и лежит в репозитории: точка входа для агента —
+`AGENTS.md`, карта проекта — `.oc/index.yml`. Мануалы для нетривиальных
+процедур — в `.oc/manuals/` (`setup-google-sheets.md`,
+`setup-github-workflow.md`, `setup-tauri-updater-signing.md`).

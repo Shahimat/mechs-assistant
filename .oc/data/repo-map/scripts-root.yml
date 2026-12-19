@@ -1,0 +1,28 @@
+id: scripts-root
+path: scripts/
+summary: Общий data-pipeline репозитория — конфиг каталогов, парсеры вики и Google Sheets, build-time merger, настройка листов, конвертация ассетов.
+entry_points:
+  catalogs_config: scripts/catalogs.config.ts
+  build_data: scripts/build-data/index.ts
+  parser_wiki: scripts/parser-wiki/
+  parser_wiki_lib: scripts/parser-wiki/lib/
+  parser_wiki_resolvers: scripts/parser-wiki/resolvers/
+  parser_google_sheets: scripts/parser-google-sheets/index.ts
+  setup_sheets_columns: scripts/setup-sheets-columns/
+  setup_todo_sheet: scripts/setup-todo-sheet/
+  convert_webp: scripts/convert-to-webp/index.ts
+notes: |
+  `catalogs.config.ts` — единый конфиг каталогов: пути, листы Sheets, папки
+  иконок, необязательный `iconBackgroundPath`. `build-data` делает
+  overlay-merge и двухпроходной cross-catalog resolve `catalog` в
+  ингредиентах и результатах чертежей, результат эмитит в
+  `packages/shared/src/generated/`.
+
+  В `parser-wiki/lib/` — общая инфраструктура (включая
+  `composeWithBackground`: наложение продукта на фон-«планшет»
+  `assets/raw/blueprint.png` для композита иконок чертежей), в
+  `parser-wiki/resolvers/` — 10 резолверов и диспетчер `index.ts`.
+
+  В `scripts/**` нет alias-инфраструктуры путей. Скрипты запускаются
+  корневыми командами `package.json` (`build:data`, `sync:sheets`,
+  `sync:wiki`, `setup:sheets`, `setup:todo`, `convert:webp`).

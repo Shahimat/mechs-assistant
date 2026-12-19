@@ -1,0 +1,19 @@
+key: repo-map
+title: "Карта репозитория"
+summary: "Из каких частей состоит монорепо mechs-assistant, где их точки входа и какие алиасы путей действуют."
+records:
+  - id: apps-web
+    file: apps-web.yml
+    summary: "Публичный WEB-справочник (SPA): bootstrap, роутер, примитивы каталога, сторы, утилиты, алиасы."
+  - id: apps-cop
+    file: apps-cop.yml
+    summary: "Десктоп-клиент клана (COP) на Tauri: Rust-мост, фронтенд, phash-индекс, алиасы."
+  - id: packages-shared
+    file: packages-shared.yml
+    summary: "Общий слой @mechs/shared: исходные данные, overlay, иконки, типы, generated-модули."
+  - id: scripts-root
+    file: scripts-root.yml
+    summary: "Data-pipeline в корне репо: конфиг каталогов, парсеры вики и Sheets, merger, настройка листов."
+  - id: assets
+    file: assets.yml
+    summary: "Изображения: исходники assets/raw, готовые webp приложений, публичные файлы web."

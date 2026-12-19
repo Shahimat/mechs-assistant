@@ -1,6 +1,6 @@
 # АВТО-СГЕНЕРИРОВАНО из Google Sheets (лист: mechs)
 # Правки — в Sheets, следующий синк перезапишет этот файл.
-# См. context/conventions/data-overlay.yml.
+# См. .agents/skills/data-overlay/SKILL.md.
 
 strizh_sport:
   requiredLevel: 1

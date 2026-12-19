@@ -1,0 +1,34 @@
+id: data-components-catalog-schema-typed
+namespace: catalog
+entities: [data-components-catalog]
+title: Каждая запись в components.json соответствует типу Component (TS strict)
+
+scenarios:
+  - given: "TypeScript strict включён (`strict: true`)"
+    when: >-
+      файл `store.ts` импортирует типизированный const `componentsData:
+      readonly Component[]` из `@mechs/shared` (без каста)
+    then: |
+      сборка проходит без ошибок типа, `Component`-типы из
+      `packages/shared/src/types/component.ts` применимы ко всем записям.
+
+  - given: в generated-данных появилась запись без `stats.weight`
+    when: разработчик пытается собрать проект (`npm run build`)
+    then: |
+      сборка/typecheck падает. Generated-модуль
+      `packages/shared/src/generated/components.ts` объявлен `as const
+      satisfies readonly Component[]`, поэтому `tsc -p
+      packages/shared/tsconfig.json --noEmit` — настоящий build-time gate:
+      рассинхрон данных и типа роняет сборку (не runtime-валидация, но
+      реальная compile-time проверка, а не assert).
+
+  - given: overlay заполнил `kind` = 'base' | 'composite' и `recipe` для части записей
+    when: TS-компиляция проверяет типы
+    then: |
+      `kind?: 'base' | 'composite'` и `recipe?: RecipeItem[]` описаны как
+      опциональные. Записи без overlay продолжают проходить typecheck.
+
+verified: true
+verified_at: "2026-07-20"
+verified_note: |
+  Data-слой переехал в `@mechs/shared`: generated-модуль `packages/shared/src/generated/components.ts` объявлен `as const satisfies readonly Component[]` — реальный build-time gate (`tsc -p packages/shared/tsconfig.json --noEmit` падает при дрейфе; не runtime-валидация). `Component`/`ComponentStats`/`RecipeItem`/`ComponentKind` описаны в `packages/shared/src/types/component.ts`. Все 32 записи содержат `stats.weight` (валидация в parsePage). Overlay-поля `kind?: 'base' | 'composite'` и `recipe?: RecipeItem[]` описаны как опциональные — записи без overlay проходят typecheck. Ре-верифицировано этой сессией зелёными `tsc -p packages/shared/tsconfig.json --noEmit`, `tsc -p apps/web/tsconfig.json --noEmit`, `npm run build`, `npm test`, `npm run build:data`.

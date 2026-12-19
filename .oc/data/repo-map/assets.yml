@@ -1,0 +1,14 @@
+id: assets
+path: assets/
+summary: Изображения репозитория — исходники в корневом assets/raw и готовые webp в assets/images приложений.
+entry_points:
+  raw: assets/raw/
+  blueprint_background: assets/raw/blueprint.png
+  web_images: apps/web/assets/images/
+  cop_images: apps/cop/assets/images/
+  web_public: apps/web/public/
+notes: |
+  `assets/raw/` — png / jpg / svg-заготовки, `apps/web/assets/images/` и
+  `apps/cop/assets/images/` — готовые для сборки webp (результаты
+  `npm run convert:webp`). `apps/web/public/` — `index.html` и `favicon/`
+  (фавикон и манифест PWA).

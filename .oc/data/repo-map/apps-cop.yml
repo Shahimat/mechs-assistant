@@ -1,0 +1,20 @@
+id: apps-cop
+path: apps/cop/
+summary: Десктоп-клиент клана (COP) на Tauri — Rust-мост к ОС, распознавание инвентаря со скрина, помощник по рутине игры.
+entry_points:
+  source: apps/cop/src/
+  rust_bridge: apps/cop/src-tauri/
+  phash_index: apps/cop/src/generated/
+  phash_build: apps/cop/scripts/build-phash-index.mjs
+aliases:
+  '@/': apps/cop/src/
+  '@img/': apps/cop/assets/images/
+notes: |
+  Rust-мост в `src-tauri/` отвечает за то, что недоступно в WebView: снятие
+  окон ОС, поиск угла рамки инвентаря, запуск и раскладку окон игры, правку
+  её настроек, ребинд мыши. Распознавание (pHash + OCR), UI и автоматизация
+  живут во фронтенде `src/`.
+
+  phash-индекс иконок в `src/generated/` собирается из
+  `packages/shared/data/icons/` корневой командой `npm run build:phash` и
+  коммитится. Стек приложения отличается от web — см. skill cop-stack.
