@@ -38,6 +38,10 @@ goals:
         file: goal--cop-raid-calculator.yaml
         status: active
         one_liner: Калькулятор рейда — второй таб COP, дележка лута/валют после совместных рейдов (ростер, снимки бон/реглов, ручной keyboard-first ввод инвентаря, поштучное деление + остаток, ручной помощник торговли); нативная автоматизация — следом.
+      - key: cop-automation
+        file: goal--cop-automation.yaml
+        status: active
+        one_liner: Событийная автоматизация COP — генеративный UI (BDUI из YAML) + флоу на xstate + визуальные секторы-якоря; пользователь правит конфиг под своё разрешение, дефолты из GitHub raw, кэш IR по хешу. Общий движок под автоматизации подцелей (первый консьюмер — калькулятор рейда).
       - key: cop-launch-game
         file: goal--cop-launch-game.yaml
         status: planned

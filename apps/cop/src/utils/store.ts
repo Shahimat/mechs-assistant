@@ -29,7 +29,11 @@ function browserStore(file: string): KeyValueStore {
       return Promise.resolve(raw == null ? undefined : (JSON.parse(raw) as T));
     },
     set(key: string, value: unknown) {
-      localStorage.setItem(prefix + key, JSON.stringify(value));
+      // undefined = снять ключ. JSON.stringify(undefined) даёт не строку, а
+      // undefined, и localStorage сохранил бы литерал "undefined" — при чтении
+      // JSON.parse на нём падает. Явно удаляем, чтобы get вернул undefined.
+      if (value === undefined) localStorage.removeItem(prefix + key);
+      else localStorage.setItem(prefix + key, JSON.stringify(value));
       return Promise.resolve();
     },
     save() {

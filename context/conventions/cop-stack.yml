@@ -12,7 +12,12 @@ rule: |
       квадратные кнопки), НЕ `prefers-color-scheme`.
     - Иконки — `lucide-react` (line-иконки для фич-табов).
     - Состояние — локальные React-хуки; персист — tauri-store
-      (`settings.json`), НЕ Zustand и НЕ IndexedDB. Доступ к персисту —
+      (`settings.json`), НЕ Zustand и НЕ IndexedDB. **Исключение —
+      flow-движок автоматизации (goal--cop-automation): событийные флоу
+      на `xstate` (`@xstate/react`), т.к. естественно ложатся на
+      конечный автомат (states/guards/actions/таймеры). Единственное
+      допущенное отступление от «только локальные хуки»; на прочие фичи
+      COP не распространяется.** Доступ к персисту —
       через адаптер `apps/cop/src/utils/store.ts` (`createStore`): в Tauri
       настоящий `LazyStore`, в обычном браузере (`npm run dev` на macOS для
       быстрой проверки платформенно-независимых фич без Tauri-рантайма) —

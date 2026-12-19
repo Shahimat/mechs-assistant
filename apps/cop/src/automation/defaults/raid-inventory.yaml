@@ -1,0 +1,43 @@
+# Дефолтный конфиг автоматизации инвентаря для калькулятора рейда.
+# Координаты секторов — нормализованные (0..1) от размеров окна игры;
+# значения ниже — плейсхолдер, каждый калибрует под своё разрешение
+# визуальным маркером. Тот же файл фетчится из raw.githubusercontent.com.
+id: raid-inventory
+version: 1
+
+sectors:
+  - id: inventory-grid
+    name: Витрина инвентаря
+    kind: grid
+    rect: { x: 0.62, y: 0.18, w: 0.34, h: 0.62 }
+    grid: { cols: 3, rows: 5 }
+  - id: next-page
+    name: Кнопка «Следующая страница»
+    kind: zone
+    rect: { x: 0.90, y: 0.83, w: 0.05, h: 0.05 }
+
+flows:
+  - id: next-inventory-page
+    trigger: inventory.page.next
+    jobs:
+      - { type: click, sector: next-page }
+      - { type: wait, ms: 250 }
+      - { type: capture, sector: inventory-grid, as: inventory-screenshot }
+      - { type: showResult, target: inventory-screenshot }
+
+# Генеративный UI таба (BDUI): дерево узлов; type резолвится реестром
+# компонентов, sector-preview привязывается к сектору при материализации.
+ui:
+  type: page
+  children:
+    - { type: heading, props: { text: Инвентарь рейда, level: 2 } }
+    - type: text
+      props:
+        text: Эта страница собрана из YAML. Кнопка ниже эмитит событие в шину — смотри лог событий.
+        muted: true
+    - { type: capture-view, props: { target: inventory-screenshot, label: Витрина инвентаря } }
+    - type: row
+      children:
+        - { type: button, props: { label: Следующая страница, emit: inventory.page.next } }
+    - { type: sector-preview, props: { sector: inventory-grid } }
+    - { type: sector-preview, props: { sector: next-page } }

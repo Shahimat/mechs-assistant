@@ -5,16 +5,18 @@ import { LazyStore } from '@tauri-apps/plugin-store';
 import { WindowList } from '@/components/WindowList';
 import { CaptureView } from '@/components/CaptureView';
 import { InventoryResult } from '@/components/InventoryResult';
-import { GridSettings } from '@/components/GridSettings';
+import { SectorEditor } from '@/features/automation/SectorEditor';
 import {
-  DEFAULT_GRID,
+  DEFAULT_INVENTORY_SECTOR,
   recognizePage,
-  type GridConfig,
   type InventoryCorner,
 } from '@/pipeline/recognize';
 import { mergeSeries } from '@/pipeline/mergeSeries';
 import { buildDiagnosticZip, saveZip } from '@/pipeline/diagnostic';
+import { createStore } from '@/utils/store';
+import type { GridSpec, Sector } from '@/automation/types';
 import type { CapturedWindow, Recognized, SeriesState } from '@/types';
+import '@/features/automation/automation.css';
 
 const CAPTURE_HOTKEY = 'Alt+Q';
 const SERIES_PAGE_HOTKEY = 'Alt+Shift+Q';
@@ -22,6 +24,7 @@ const SERIES_END_HOTKEY = 'Alt+Ctrl+Shift+Q';
 
 const STORE_FILE = 'settings.json';
 const TITLE_PATTERN_KEY = 'titlePattern';
+const SECTOR_KEY = 'inventory:sector';
 
 export function InventoryParserView() {
   const [titlePattern, setTitlePattern] = useState('');
@@ -34,7 +37,8 @@ export function InventoryParserView() {
   const [recognized, setRecognized] = useState<Recognized[]>([]);
   const [corner, setCorner] = useState<InventoryCorner | null>(null);
   const [series, setSeries] = useState<SeriesState>({ active: false, pages: [] });
-  const [grid, setGrid] = useState<GridConfig>(DEFAULT_GRID);
+  const [sector, setSector] = useState<Sector>(DEFAULT_INVENTORY_SECTOR);
+  const sectorStoreRef = useRef(createStore());
   const [savedPath, setSavedPath] = useState<string | null>(null);
 
   // Handlers, к которым обращаются глобальные хоткеи, замыкают state на
@@ -67,7 +71,7 @@ export function InventoryParserView() {
     const cap = await captureNow();
     if (!cap) return;
     try {
-      const { items, corner: c } = await recognizePage(cap, grid);
+      const { items, corner: c } = await recognizePage(cap, sector);
       setRecognized(items);
       setCorner(c);
     } catch (e) {
@@ -79,7 +83,7 @@ export function InventoryParserView() {
     const cap = await captureNow();
     if (!cap) return;
     try {
-      const { items, corner: c } = await recognizePage(cap, grid);
+      const { items, corner: c } = await recognizePage(cap, sector);
       setCorner(c);
       setSeries((s) => ({
         active: true,
@@ -148,6 +152,30 @@ export function InventoryParserView() {
     })();
   }, [titlePattern]);
 
+  // Grid-сектор инвентаря: калибровка визуальным маркером переживает
+  // перезапуск. Отдельный ключ, не завязан на automation-конфиг.
+  useEffect(() => {
+    void (async () => {
+      const saved = await sectorStoreRef.current.get<Sector>(SECTOR_KEY);
+      if (saved) setSector(saved);
+    })();
+  }, []);
+
+  function persistSector(next: Sector) {
+    setSector(next);
+    void (async () => {
+      await sectorStoreRef.current.set(SECTOR_KEY, next);
+      await sectorStoreRef.current.save();
+    })();
+  }
+
+  function setGridDims(patch: Partial<GridSpec>) {
+    persistSector({
+      ...sector,
+      grid: { cols: sector.grid?.cols ?? 1, rows: sector.grid?.rows ?? 1, ...patch },
+    });
+  }
+
   // Глобальный перехват console.warn/error за сессию — все ошибки
   // pipeline'а и Rust-команд, которые печатались в консоль, попадают в
   // diagnostic-ZIP. Оригинальные методы вызываются как раньше, поэтому
@@ -180,7 +208,7 @@ export function InventoryParserView() {
       const bytes = await buildDiagnosticZip({
         captured,
         corner,
-        grid,
+        sector,
         recognized,
         seriesPageCount: series.pages.length,
         logLines: logRef.current.slice(),
@@ -232,14 +260,55 @@ export function InventoryParserView() {
       </section>
 
       <section className="section">
-        <h2>Настройки сетки</h2>
-        <GridSettings onChange={setGrid} />
+        <h2>Сетка инвентаря</h2>
+        <p className="muted">
+          Размести grid-сектор поверх снятого окна: тяни тело — двигать, углы — менять размер.
+          Координаты нормализованы (0..1) и переживают смену разрешения. Число колонок и строк —
+          ниже.
+        </p>
+        <div className="row">
+          <label className="auto-field">
+            Колонки
+            <input
+              type="number"
+              min={1}
+              max={12}
+              value={sector.grid?.cols ?? 1}
+              onChange={(e) =>
+                setGridDims({ cols: Math.max(1, Number(e.currentTarget.value) || 1) })
+              }
+            />
+          </label>
+          <label className="auto-field">
+            Ряды
+            <input
+              type="number"
+              min={1}
+              max={12}
+              value={sector.grid?.rows ?? 1}
+              onChange={(e) =>
+                setGridDims({ rows: Math.max(1, Number(e.currentTarget.value) || 1) })
+              }
+            />
+          </label>
+        </div>
+        {captured ? (
+          <SectorEditor
+            imageSrc={`data:image/png;base64,${captured.png_base64}`}
+            sectors={[sector]}
+            selectedId={sector.id}
+            onSelect={() => {}}
+            onChange={(_id, rect) => persistSector({ ...sector, rect })}
+          />
+        ) : (
+          <p className="muted">Сними окно, чтобы разметить сетку визуально поверх скрина.</p>
+        )}
       </section>
 
       {captured && (
         <section className="section">
           <h2>Скрин окна</h2>
-          <CaptureView captured={captured} corner={corner} grid={grid} />
+          <CaptureView captured={captured} corner={corner} sector={sector} />
         </section>
       )}
 

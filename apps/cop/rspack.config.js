@@ -52,6 +52,9 @@ export default defineConfig({
       },
       { test: /\.css$/, type: 'css' },
       { test: /\.json$/, type: 'json' },
+      // YAML-конфиги cop-automation импортятся как raw-строка: тот же файл —
+      // и бандл-фолбэк, и источник для raw.githubusercontent.com.
+      { test: /\.ya?ml$/, type: 'asset/source' },
       { test: /\.(webp|png|jpe?g|svg|gif)$/, type: 'asset/resource' },
     ],
   },
