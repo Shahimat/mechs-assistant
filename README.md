@@ -40,6 +40,9 @@ npm run lint     # eslint
 - `scripts/parser-google-sheets/` — синк overlay из Google Sheets.
 - `scripts/build-data/` — build-time merger `data/*.json` + `data/overrides/*.yml` → `.build/`.
 - `.build/` — merged JSON, импортируется в стор (gitignored).
+- `MechsEarth/` — локальная ссылка (junction) на папку установленной игры;
+  создаётся `npm run setup:game`, в git не попадает. Нужна для чтения файлов
+  игры из корня репо.
 - `.oc/` — ядро документации: `project.yml`, `index.yml`, `data/` (структуры
   данных — спецификации компонентов, их поведение, карта репозитория),
   `manuals/`, `goals/`.

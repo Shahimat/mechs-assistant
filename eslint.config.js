@@ -25,6 +25,8 @@ export default tseslint.config(
       '**/coverage/**',
       '**/src-tauri/target/**',
       '**/generated/**',
+      // Локальная junction на папку игры (npm run setup:game) — не исходники
+      'MechsEarth/**',
     ],
   },
   js.configs.recommended,

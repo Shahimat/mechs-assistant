@@ -61,4 +61,5 @@ COP — plain React + CSS без MUI, Zustand и роутера; единств�
 Импорты в `apps/*/src` — только через алиасы `@/…`; относительные `../` запрещены.
 `npm install` только из корня; runtime-зависимости — в `package.json` приложения, build-time — в корне.
 Данные и типы каталогов — только через `@mechs/shared`.
+Папка игры — только чтение через локальную junction `MechsEarth/` (`npm run setup:game`); регданные из `UserDefault.xml` (email, лицензионный ключ) не читать и не переносить в репозиторий.
 После правки `.oc/data/` — `npx ai data check` до «Готово».

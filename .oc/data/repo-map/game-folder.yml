@@ -1,0 +1,22 @@
+id: game-folder
+path: MechsEarth/
+summary: Локальная junction на папку установленного клиента игры — чтение файлов игры из корня репозитория; в git не попадает.
+entry_points:
+  junction: MechsEarth/
+  setup_script: scripts/setup-game-link/index.ts
+notes: |
+  Создаётся `npm run setup:game`: junction `MechsEarth/` в корне репо на
+  каталог клиента (дефолт `%LOCALAPPDATA%\MechsEarth`, иной путь —
+  аргументом `npm run setup:game -- <путь>`); повторный запуск только
+  проверяет ссылку. Имя повторяет имя каталога клиента, поэтому пути из
+  документации (`…\MechsEarth\bin\v<A-B-C-BUILD>\MechsEarth.exe`,
+  `…\MechsEarth\UserDefault.xml`) читаются прямо из корня репозитория:
+  `MechsEarth/bin/`, `MechsEarth/UserDefault.xml`.
+
+  Ссылка локальная: после чистого клона её нужно создать заново. В git она
+  не попадает (`.gitignore`), eslint и prettier её исключили.
+
+  В папке лежат `bin/` (билды `v<A-B-C-BUILD>`), `Data/`, `game/`,
+  `theme-editor/`, `UserDefault.xml` и его бэкап. Конфиг содержит
+  регданные (email, лицензионный ключ) — правило работы с папкой в
+  `AGENTS.md`.

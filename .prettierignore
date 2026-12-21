@@ -10,3 +10,6 @@ coverage
 .agents
 skills-lock.json
 .oc/data
+
+# Локальная junction на папку игры — файлы клиента не форматируем
+MechsEarth

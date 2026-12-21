@@ -17,3 +17,6 @@ records:
   - id: assets
     file: assets.yml
     summary: "Изображения: исходники assets/raw, готовые webp приложений, публичные файлы web."
+  - id: game-folder
+    file: game-folder.yml
+    summary: "Локальная junction MechsEarth/ на папку установленной игры (npm run setup:game): чтение файлов игры из корня репо, в git не попадает."

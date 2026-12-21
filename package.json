@@ -28,6 +28,7 @@
     "sync:sheets": "tsx scripts/parser-google-sheets/index.ts",
     "setup:sheets": "tsx scripts/setup-sheets-columns/index.ts",
     "setup:todo": "tsx scripts/setup-todo-sheet/index.ts",
+    "setup:game": "tsx scripts/setup-game-link/index.ts",
     "sync:wiki": "tsx scripts/parser-wiki/index.ts",
     "convert:webp": "tsx scripts/convert-to-webp/index.ts",
     "build:phash": "node apps/cop/scripts/build-phash-index.mjs"

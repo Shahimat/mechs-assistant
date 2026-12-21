@@ -10,6 +10,7 @@ entry_points:
   parser_google_sheets: scripts/parser-google-sheets/index.ts
   setup_sheets_columns: scripts/setup-sheets-columns/
   setup_todo_sheet: scripts/setup-todo-sheet/
+  setup_game_link: scripts/setup-game-link/
   convert_webp: scripts/convert-to-webp/index.ts
 notes: |
   `catalogs.config.ts` — единый конфиг каталогов: пути, листы Sheets, папки
@@ -25,4 +26,4 @@ notes: |
 
   В `scripts/**` нет alias-инфраструктуры путей. Скрипты запускаются
   корневыми командами `package.json` (`build:data`, `sync:sheets`,
-  `sync:wiki`, `setup:sheets`, `setup:todo`, `convert:webp`).
+  `sync:wiki`, `setup:sheets`, `setup:todo`, `setup:game`, `convert:webp`).
