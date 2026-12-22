@@ -8,12 +8,16 @@ import {
   PackageSearch,
   Scale,
   Settings,
+  SquareMousePointer,
+  Swords,
   Target,
   Warehouse,
   type LucideIcon,
 } from 'lucide-react';
 import { HomeView } from '@/features/home/HomeView';
 import { InventoryParserView } from '@/features/inventory-parser/InventoryParserView';
+import { RaidCalculatorView } from '@/features/raid-calculator/RaidCalculatorView';
+import { AutomationView } from '@/features/automation/AutomationView';
 
 // Дескриптор фичи-таба. Добавление хотелки = одна строка реестра (+ вью,
 // когда фичу делаем). `enabled: false` — disabled-плейсхолдер: кнопка в
@@ -38,11 +42,27 @@ export const FEATURES: FeatureTab[] = [
     enabled: true,
   },
   {
+    id: 'raid-calculator',
+    icon: Swords,
+    label: 'Калькулятор рейда',
+    tooltip: 'Дележка лута и валют после совместных рейдов',
+    Component: RaidCalculatorView,
+    enabled: true,
+  },
+  {
     id: 'inventory-parser',
     icon: PackageSearch,
     label: 'Парсер инвентаря',
     tooltip: 'Снятие скрина окна и распознавание позиций инвентаря',
     Component: InventoryParserView,
+    enabled: true,
+  },
+  {
+    id: 'automation',
+    icon: SquareMousePointer,
+    label: 'Автоматизация',
+    tooltip: 'Визуальные секторы-якоря и событийные флоу автоматизации',
+    Component: AutomationView,
     enabled: true,
   },
   {

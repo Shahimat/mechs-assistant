@@ -1,0 +1,394 @@
+/* Калькулятор рейда: ростер → базлайн → ручной ввод склада (3×5) →
+   продажа → результат → помощник торговли. Палитра — переменные :root
+   из App.css. */
+
+.raid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.raid__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.raid__head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.raid__reset {
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.raid__reset:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.raid__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.raid__muted {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.raid__row {
+  display: flex;
+  gap: 8px;
+}
+
+.raid__row input {
+  flex: 1;
+}
+
+.raid__nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.raid__primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1e24;
+}
+
+.raid__primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.raid__primary:disabled {
+  opacity: 0.5;
+}
+
+.raid__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+
+.raid__icon-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* ── Ростер ─────────────────────────────────────────────────────────────── */
+.raid__roster {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.raid__roster-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.raid__roster-row.is-picked {
+  background: var(--accent-soft);
+  border-color: var(--border);
+}
+
+.raid__roster-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.raid__starter-btn {
+  padding: 3px 8px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+}
+
+.raid__starter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1e24;
+}
+
+/* ── Валюты ─────────────────────────────────────────────────────────────── */
+.raid__currency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.raid__currency.is-skipped {
+  opacity: 0.5;
+}
+
+.raid__currency-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.raid__currency input {
+  width: 180px;
+}
+
+/* ── Сетка склада 3×5 ───────────────────────────────────────────────────── */
+.raid__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-width: 280px;
+}
+
+.raid__cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+}
+
+.raid__cell.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.raid__cell.is-filled {
+  background: #313742;
+}
+
+.raid__cell.is-highlight {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.raid__cell.is-dim {
+  opacity: 0.28;
+}
+
+.raid__cell-icon {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.raid__cell-qty {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 1px 2px #000;
+}
+
+.raid__cell-empty {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+/* ── Ввод (поиск + количество) ──────────────────────────────────────────── */
+.raid__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.raid__search {
+  position: relative;
+}
+
+.raid__search input {
+  width: 100%;
+}
+
+.raid__suggestions {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.raid__suggestions li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.raid__suggestions li.is-active {
+  background: var(--accent-soft);
+}
+
+.raid__suggestions li img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.raid__sug-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.raid__sug-cat {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.raid__qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.raid__qty-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  font-size: 14px;
+}
+
+.raid__qty-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.raid__qty input {
+  width: 110px;
+}
+
+/* ── Результат ──────────────────────────────────────────────────────────── */
+.raid__block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.raid__block h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.raid__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.raid__table th,
+.raid__table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.raid__table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.raid__table tr.is-starter {
+  color: var(--accent);
+}
+
+.raid__tag {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.raid__loot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.raid__loot-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--elevated);
+}
+
+.raid__loot-list li img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.raid__loot-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.raid__loot-qty {
+  font-weight: 600;
+}
+
+/* ── Помощник торговли ──────────────────────────────────────────────────── */
+.raid__trade-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.raid__trade-nick {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.raid__pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

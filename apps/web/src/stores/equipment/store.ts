@@ -1,14 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Equipment } from '@/types/equipment';
-// Merged JSON (parsed + overrides + _meta), генерируется scripts/build-data
-// перед rspack build. Alias `@build` см. rspack.config.js / tsconfig.json.
-import equipmentData from '@build/data/equipment.json';
+import { equipment as equipmentData, type Equipment } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface EquipmentState {
-  equipment: Equipment[];
+  equipment: readonly Equipment[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -39,7 +36,7 @@ export const useEquipmentStore = create<EquipmentState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            equipment: equipmentData as Equipment[],
+            equipment: equipmentData,
             isLoading: false,
             error: null,
           });

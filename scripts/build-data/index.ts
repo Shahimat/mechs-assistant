@@ -32,15 +32,53 @@ async function main() {
   }
 
   await buildTodoList();
+  await emitGeneratedBarrel();
 }
 
 /**
- * Копирует TODO-список из sheet-only overlay в build-artefact. TODO — не
+ * Эмитит коммиченный TS-модуль каталога:
+ * `export const <slug> = [...] as const satisfies readonly <typeName>[]`.
+ * `as const` поднимает литеральные ключи в тип (union реальных ключей),
+ * `satisfies` замыкает данные на рукописный тип из `src/types` — рассинхрон
+ * ловится `tsc` пакета shared (build-time gate, без рантайм-валидаторов).
+ */
+async function emitModule(
+  outPath: string,
+  slug: string,
+  typeName: string,
+  data: Jsonish[]
+): Promise<void> {
+  const body = JSON.stringify(data, null, 2);
+  const content =
+    `// АВТО-СГЕНЕРИРОВАНО скриптом scripts/build-data — вручную не редактировать.\n` +
+    `// Правки: parsed-JSON (parser-wiki) или Google Sheets overlay, затем \`npm run build:data\`.\n` +
+    `import type { ${typeName} } from '../types';\n\n` +
+    `export const ${slug} = ${body} as const satisfies readonly ${typeName}[];\n`;
+  await fs.mkdir(path.dirname(outPath), { recursive: true });
+  await fs.writeFile(outPath, content, 'utf-8');
+}
+
+/**
+ * Эмитит barrel `src/generated/index.ts`, реэкспортящий const каждого
+ * каталога + todos. Держится в синхроне с CATALOGS — новый каталог
+ * автоматически попадает в barrel при следующем `build:data`.
+ */
+async function emitGeneratedBarrel(): Promise<void> {
+  const slugs = [...CATALOGS.map((c) => c.slug), 'todos'];
+  const lines = slugs.map((s) => `export * from './${s}';`).join('\n');
+  const content =
+    `// АВТО-СГЕНЕРИРОВАНО скриптом scripts/build-data — вручную не редактировать.\n` +
+    `${lines}\n`;
+  await fs.writeFile('packages/shared/src/generated/index.ts', content, 'utf-8');
+}
+
+/**
+ * Копирует TODO-список из sheet-only overlay в generated-модуль. TODO — не
  * каталог (нет parsed, нет merge, нет _meta), просто array записей.
  */
 async function buildTodoList(): Promise<void> {
-  const src = 'data/overrides/todos.yml';
-  const dst = '.build/data/todos.json';
+  const src = 'packages/shared/data/overrides/todos.yml';
+  const dst = 'packages/shared/src/generated/todos.ts';
   let arr: Jsonish[] = [];
   try {
     const raw = await fs.readFile(src, 'utf-8');
@@ -50,8 +88,7 @@ async function buildTodoList(): Promise<void> {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
     // ENOENT: yml ещё не сгенерирован (первый прогон до `sync:sheets`).
   }
-  await fs.mkdir(path.dirname(dst), { recursive: true });
-  await fs.writeFile(dst, JSON.stringify(arr, null, 2) + '\n', 'utf-8');
+  await emitModule(dst, 'todos', 'Todo', arr);
   console.log(`✓ todos: ${arr.length} записей → ${dst}`);
 }
 
@@ -63,7 +100,10 @@ async function mergeCatalog(
   const overrides = await loadOverrides(cfg.overlayYamlPath);
 
   if (parsed.length === 0 && Object.keys(overrides).length === 0) {
-    console.log(`⋯ ${cfg.slug}: ни parsed-JSON, ни overlay — пропускаем`);
+    // Пустой каталог: всё равно эмитим модуль (пустой массив валиден для
+    // `as const satisfies`), чтобы barrel-реэкспорт не сломался на tsc.
+    await emitModule(cfg.generatedTsPath, cfg.slug, cfg.typeName, []);
+    console.log(`⋯ ${cfg.slug}: ни parsed-JSON, ни overlay — эмитим пустой модуль`);
     return;
   }
 
@@ -86,14 +126,13 @@ async function mergeCatalog(
 
   resolveCrossCatalogRefs(cfg.slug, merged, keyIndex);
 
-  await fs.mkdir(path.dirname(cfg.mergedJsonPath), { recursive: true });
-  await fs.writeFile(cfg.mergedJsonPath, JSON.stringify(merged, null, 2) + '\n', 'utf-8');
+  await emitModule(cfg.generatedTsPath, cfg.slug, cfg.typeName, merged);
 
   const overriddenCount = merged.filter((r) => r._meta).length;
   console.log(
     `✓ ${cfg.slug}: merged ${merged.length} entries (${overriddenCount} with overlay${
       overlayOnlyCount > 0 ? `, ${overlayOnlyCount} overlay-only` : ''
-    }) → ${cfg.mergedJsonPath}`
+    }) → ${cfg.generatedTsPath}`
   );
 }
 

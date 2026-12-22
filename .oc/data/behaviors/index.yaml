@@ -1,0 +1,248 @@
+key: behaviors
+title: Поведение компонентов
+summary: "Проверяемые утверждения о поведении компонентов (given / when / then) с признаком verified; читаются до правки компонента и при audit."
+skill: behavior-verification
+records:
+  - id: data-ammo-catalog-loaded-from-json
+    file: data-ammo-catalog-loaded-from-json.yml
+    summary: "Каталог боезапасов загружается из @mechs/shared (generated ammo) при инициализации стора."
+  - id: data-ammo-catalog-schema-typed
+    file: data-ammo-catalog-schema-typed.yml
+    summary: "Каждая запись ammo.json соответствует типу Ammo (TS strict)."
+  - id: data-blueprints-catalog-loaded-from-json
+    file: data-blueprints-catalog-loaded-from-json.yml
+    summary: "Каталог чертежей загружается из @mechs/shared (generated blueprints) при инициализации стора."
+  - id: data-blueprints-catalog-schema-typed
+    file: data-blueprints-catalog-schema-typed.yml
+    summary: "Каждая запись blueprints.json соответствует типу Blueprint (TS strict) с встроенным рецептом."
+  - id: data-components-catalog-loaded-from-json
+    file: data-components-catalog-loaded-from-json.yml
+    summary: "Каталог компонентов загружается из @mechs/shared (generated components) при инициализации стора."
+  - id: data-components-catalog-schema-typed
+    file: data-components-catalog-schema-typed.yml
+    summary: "Каждая запись components.json соответствует типу Component (TS strict)."
+  - id: data-equipment-catalog-loaded-from-json
+    file: data-equipment-catalog-loaded-from-json.yml
+    summary: "Каталог оборудования загружается из @mechs/shared (generated equipment) при инициализации стора."
+  - id: data-equipment-catalog-schema-typed
+    file: data-equipment-catalog-schema-typed.yml
+    summary: "Каждая запись equipment.json соответствует типу Equipment (TS strict)."
+  - id: data-items-catalog-loaded-from-json
+    file: data-items-catalog-loaded-from-json.yml
+    summary: "Каталог предметов загружается из @mechs/shared (generated items) при инициализации стора."
+  - id: data-items-catalog-schema-typed
+    file: data-items-catalog-schema-typed.yml
+    summary: "Каждая запись items.json соответствует типу Item (TS strict), включая subtype='upgrade' и overlay-поле providesSkill { skillKey, value }."
+  - id: data-loot-catalog-loaded-from-json
+    file: data-loot-catalog-loaded-from-json.yml
+    summary: "Каталог лута загружается из @mechs/shared (generated loot) при инициализации стора."
+  - id: data-loot-catalog-schema-typed
+    file: data-loot-catalog-schema-typed.yml
+    summary: "Каждая запись loot.json соответствует типу Loot (TS strict)."
+  - id: data-ore-catalog-loaded-from-json
+    file: data-ore-catalog-loaded-from-json.yml
+    summary: "Каталог руды загружается из @mechs/shared (generated ore) при инициализации стора."
+  - id: data-ore-catalog-schema-typed
+    file: data-ore-catalog-schema-typed.yml
+    summary: "Каждая запись ore.json соответствует типу Ore (TS strict)."
+  - id: data-robots-catalog-loaded-from-json
+    file: data-robots-catalog-loaded-from-json.yml
+    summary: "Каталог мехов загружается из @mechs/shared (generated robots) при инициализации стора."
+  - id: data-robots-catalog-schema-typed
+    file: data-robots-catalog-schema-typed.yml
+    summary: "Каждая запись robots.json соответствует типу Robot (TS strict)."
+  - id: data-skills-catalog-loaded-from-json
+    file: data-skills-catalog-loaded-from-json.yml
+    summary: "Каталог навыков загружается из @mechs/shared (generated skills) при инициализации стора."
+  - id: data-skills-catalog-schema-typed
+    file: data-skills-catalog-schema-typed.yml
+    summary: "Каждая запись skills.json соответствует типу Skill (TS strict)."
+  - id: data-todo-list-loaded-from-json
+    file: data-todo-list-loaded-from-json.yml
+    summary: "TODO-список загружается из @mechs/shared (generated todos) при инициализации useTodosStore."
+  - id: data-todo-list-schema-typed
+    file: data-todo-list-schema-typed.yml
+    summary: "Каждая запись todos.json соответствует типу Todo (TS strict); priority/status — строгие enum, валидированные dropdown'ом в Sheets."
+  - id: data-weapons-catalog-loaded-from-json
+    file: data-weapons-catalog-loaded-from-json.yml
+    summary: "Каталог оружия загружается из @mechs/shared (generated weapons) при инициализации стора."
+  - id: data-weapons-catalog-schema-typed
+    file: data-weapons-catalog-schema-typed.yml
+    summary: "Каждая запись weapons.json соответствует типу Weapon (TS strict), включая опциональный transformsFrom."
+  - id: layout-app-shell-renders-header-and-outlet
+    file: layout-app-shell-renders-header-and-outlet.yml
+    summary: "AppLayout рендерит AppHeader (logo/title/breadcrumbs) и вложенную страницу через Outlet."
+  - id: layout-cop-shell-shows-tooltip-on-hover
+    file: layout-cop-shell-shows-tooltip-on-hover.yml
+    summary: "Hover по icon-кнопке показывает свой absolute-тултип (заголовок+описание, layout не сдвигает); disabled-плейсхолдер → «скоро»."
+  - id: layout-cop-shell-switches-active-tab
+    file: layout-cop-shell-switches-active-tab.yml
+    summary: "Клик по icon-табу переключает activeTab-стейт; неактивные вью не размонтируются (keep-mounted) — session-state сохраняется."
+  - id: other-cop-native-bridge-arranges-game-windows
+    file: other-cop-native-bridge-arranges-game-windows.yml
+    summary: "list_game_windows читает геометрию окон MechsEarth.exe (pid/title/x/y/w/h, абсолютные координаты); launch_and_arrange запускает N=slots.len() инстансов и раскладывает окна по пресету (поллинг PID-окна с таймаутом, SetWindowPos+SW_RESTORE, слот↔окно по порядку PID, частичный успех). Windows-only, async+spawn_blocking. verified:false."
+  - id: other-cop-native-bridge-captures-window-without-focus
+    file: other-cop-native-bridge-captures-window-without-focus.yml
+    summary: "capture_window снимает окно по части заголовка через xcap без активации фокуса; свёрнутое/ненайденное → Err."
+  - id: other-cop-native-bridge-closes-game-sessions
+    file: other-cop-native-bridge-closes-game-sessions.yml
+    summary: "close_all_games — форсированный taskkill /F /IM MechsEarth.exe, закрывает все запущенные окна игры разом; код 128 (процессов нет) = успех; не-Windows → Err. verified:false (нужен Windows)."
+  - id: other-cop-native-bridge-launches-latest-game
+    file: other-cop-native-bridge-launches-latest-game.yml
+    summary: "find_latest_game/launch_game (async) сканируют папку игры (дефолт %LOCALAPPDATA%\\MechsEarth\\bin), выбирают подпапку с максимальной версией v<A-B-C-BUILD> и запускают MechsEarth.exe вне главного потока (spawn_blocking); устойчиво к смене папки версии. verified:false (нужен Windows)."
+  - id: other-cop-native-bridge-manages-game-settings
+    file: other-cop-native-bridge-manages-game-settings.yml
+    summary: "read/write/restore/strip_registration + open_game_folder читают/правят UserDefault.xml (толерантный парсинг ключей с `:`/`::`, сохранение формата, бэкап без регданных при первом чтении, restore хранит текущие LastEmail/LicenseKey). Чистые fs+XML (dev-ok), open_game_folder — Windows. verified:false (спека)."
+  - id: other-cop-native-bridge-remaps-mouse-to-active-window
+    file: other-cop-native-bridge-remaps-mouse-to-active-window.yml
+    summary: "start/stop_mouse_remap — нативный ребинд боковых кнопок мыши (замена AHK): WH_MOUSE_LL, клавиша через PostMessage ТОЛЬКО в активное окно MechsEarth.exe (не во все), маппинг в tauri-store. Windows-only. verified:false (спека)."
+  - id: other-cross-catalog-navigation-deep-link-opens-detail
+    file: other-cross-catalog-navigation-deep-link-opens-detail.yml
+    summary: "URL-параметр ?open=<key> синхронизирует открытие/закрытие Detail с историей браузера через useDeepLinkOpen (push при клике, replace при крестике, back — переоткрывает предыдущий)."
+  - id: other-cross-catalog-navigation-ingredient-mini-card-navigates
+    file: other-cross-catalog-navigation-ingredient-mini-card-navigates.yml
+    summary: "Клик по IngredientMiniCard (иконка+×N+tooltip) навигирует в соответствующий каталог с ?open=<key>; equipment — через resolve subtype в один из 7 UI-подкаталогов."
+  - id: other-favorites-toggle-on-star-click
+    file: other-favorites-toggle-on-star-click.yml
+    summary: "Клик по звёздочке в карточке меха добавляет/удаляет робота из избранного и персистит в IndexedDB."
+  - id: other-indexeddb-persistence-hydrates-on-mount
+    file: other-indexeddb-persistence-hydrates-on-mount.yml
+    summary: "При создании стора middleware гидратирует persistKeys из IndexedDB и ставит флаг _persistHydrated."
+  - id: other-indexeddb-persistence-writes-on-key-change
+    file: other-indexeddb-persistence-writes-on-key-change.yml
+    summary: "Middleware записывает в IndexedDB только те persistKeys, значение которых изменилось."
+  - id: other-tile-scales-on-hover-and-navigates-on-click
+    file: other-tile-scales-on-hover-and-navigates-on-click.yml
+    summary: "Плитка масштабируется на hover, press-эффект на active, focus-ring, клик уводит на to-URL."
+  - id: parser-inventory-recognizes-page-from-capture
+    file: parser-inventory-recognizes-page-from-capture.yml
+    summary: "recognizePage → угол рамки → сетка ячеек → pHash+OCR → Recognized[]; пустой слот скип, confidence<0.6 → unresolved; серия дедупится."
+  - id: view-accumulators-catalog-opens-detail-on-click
+    file: view-accumulators-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке накопителя открывает EquipmentDetail."
+  - id: view-accumulators-catalog-renders-cards-grid
+    file: view-accumulators-catalog-renders-cards-grid.yml
+    summary: "view-accumulators-catalog фильтрует по subtype='accumulator' и рендерит сетку EquipmentCard."
+  - id: view-ammo-catalog-opens-detail-on-click
+    file: view-ammo-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке боезапаса открывает детализацию (AmmoDetail)."
+  - id: view-ammo-catalog-renders-cards-grid
+    file: view-ammo-catalog-renders-cards-grid.yml
+    summary: "view-ammo-catalog рендерит сетку AmmoCard из data-ammo-catalog, фильтр по compatibleCategories + LevelRangeFilter."
+  - id: view-armour-catalog-opens-detail-on-click
+    file: view-armour-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке брони открывает EquipmentDetail."
+  - id: view-armour-catalog-renders-cards-grid
+    file: view-armour-catalog-renders-cards-grid.yml
+    summary: "view-armour-catalog фильтрует по subtype='armour' и рендерит сетку EquipmentCard."
+  - id: view-blueprints-catalog-opens-detail-on-click
+    file: view-blueprints-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке чертежа открывает детализацию (BlueprintDetail) с полным рецептом."
+  - id: view-blueprints-catalog-renders-cards-grid
+    file: view-blueprints-catalog-renders-cards-grid.yml
+    summary: "view-blueprints-catalog рендерит сетку BlueprintCard, SearchField + PairToggleGroup 6 капсул по category."
+  - id: view-cargos-catalog-opens-detail-on-click
+    file: view-cargos-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке трюма открывает EquipmentDetail."
+  - id: view-cargos-catalog-renders-cards-grid
+    file: view-cargos-catalog-renders-cards-grid.yml
+    summary: "view-cargos-catalog фильтрует по subtype='cargo' и рендерит сетку EquipmentCard."
+  - id: view-catalogs-hub-renders-catalog-tiles
+    file: view-catalogs-hub-renders-catalog-tiles.yml
+    summary: "Хаб каталогов рендерит по одной плитке на каталог; клик уводит в конкретный каталог."
+  - id: view-chips-catalog-opens-detail-on-click
+    file: view-chips-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке чипа открывает EquipmentDetail."
+  - id: view-chips-catalog-renders-cards-grid
+    file: view-chips-catalog-renders-cards-grid.yml
+    summary: "view-chips-catalog фильтрует data-equipment-catalog по subtype='computer' и рендерит сетку EquipmentCard."
+  - id: view-components-catalog-opens-detail-on-click
+    file: view-components-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке компонента открывает детализацию (ComponentDetail)."
+  - id: view-components-catalog-renders-cards-grid
+    file: view-components-catalog-renders-cards-grid.yml
+    summary: "view-components-catalog рендерит сетку ComponentCard, SearchField + PairToggleGroup по kind (auto-hide)."
+  - id: view-cop-home-edits-game-settings
+    file: view-cop-home-edits-game-settings.yml
+    summary: "Главная COP: иконка-кнопки (минимализм, тултипы) — модалка редактора настроек игры (генерик-виджеты по типу, группировка по префиксу, Keyboard:* захват), удалить регданные, вернуть как было, открыть папку игры, ребинд мыши в активное окно. verified:false (спека)."
+  - id: view-cop-home-launches-latest-game-on-click
+    file: view-cop-home-launches-latest-game-on-click.yml
+    summary: "Главная COP при монтировании показывает последнюю версию (find_latest_game), по кнопке запускает игру (launch_game) с кулдауном от дабл-клика, кнопкой закрывает все сессии (close_all_games), путь до папки игры персистится в tauri-store. verified:false (UI не прогнан)."
+  - id: view-cop-home-manages-window-layout
+    file: view-cop-home-manages-window-layout.yml
+    summary: "Главная COP: «Запомнить текущую раскладку» (list_game_windows → пресет windowLayout в tauri-store, только «запомни как сейчас») + «Запустить и разложить» (launch_and_arrange по пресету, кулдаун-гард, disabled без пресета). verified:false."
+  - id: view-cop-raid-calculator-divides-loot-and-currency
+    file: view-cop-raid-calculator-divides-loot-and-currency.yml
+    summary: "Делимый лут floor(qty/N) + неделимый хвост в остаток; валюта по дельте снимков без остатка (округление в пользу запустившего); финальный экран «кому сколько + остаток лута». verified:false (спека)."
+  - id: view-cop-raid-calculator-enters-inventory-manually
+    file: view-cop-raid-calculator-enters-inventory-manually.yml
+    summary: "Двухзонный keyboard-first ввод инвентаря 3×5 — предмет+количество за ячейкой с её позицией, скип пустых/мех-специфичных, обход слева→направо/сверху→вниз/страницы. verified:false (спека)."
+  - id: view-cop-raid-calculator-guides-manual-trade
+    file: view-cop-raid-calculator-guides-manual-trade.yml
+    summary: "Реплика инвентаря 3×5 с пейджами на получателя — подсветка ячеек к переносу по запомненным координатам + затемнение остального; перенос вручную. verified:false (спека)."
+  - id: view-cop-raid-calculator-starts-raid-with-roster-and-currency
+    file: view-cop-raid-calculator-starts-raid-with-roster-and-currency.yml
+    summary: "Ввод нового ника персистит ростер в tauri-store; старт = выбор произвольного N ников → модалка снимка текущих бон/реглов (каждая валюта скипается отдельно). verified:false (спека)."
+  - id: view-drills-catalog-opens-detail-on-click
+    file: view-drills-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке бура открывает EquipmentDetail."
+  - id: view-drills-catalog-renders-cards-grid
+    file: view-drills-catalog-renders-cards-grid.yml
+    summary: "view-drills-catalog фильтрует по subtype='extractor' и рендерит сетку EquipmentCard."
+  - id: view-home-renders-section-tiles
+    file: view-home-renders-section-tiles.yml
+    summary: "Главная рендерит сетку плиток разделов приложения."
+  - id: view-inventory-parser-registers-global-hotkeys
+    file: view-inventory-parser-registers-global-hotkeys.yml
+    summary: "App регистрирует Alt+Q / Alt+Shift+Q / Alt+Ctrl+Shift+Q через global-shortcut, живые handler'ы в ref, unregisterAll до/после."
+  - id: view-items-catalog-opens-detail-on-click
+    file: view-items-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке предмета открывает детализацию (ItemDetail)."
+  - id: view-items-catalog-renders-cards-grid
+    file: view-items-catalog-renders-cards-grid.yml
+    summary: "view-items-catalog рендерит сетку ItemCard из data-items-catalog, фильтр PairToggleGroup по subtype."
+  - id: view-loot-catalog-opens-detail-on-click
+    file: view-loot-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке лута открывает детализацию (LootDetail)."
+  - id: view-loot-catalog-renders-cards-grid
+    file: view-loot-catalog-renders-cards-grid.yml
+    summary: "view-loot-catalog рендерит сетку LootCard, SearchField + PairToggleGroup по sources."
+  - id: view-ore-catalog-opens-detail-on-click
+    file: view-ore-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке руды открывает детализацию (OreDetail)."
+  - id: view-ore-catalog-renders-cards-grid
+    file: view-ore-catalog-renders-cards-grid.yml
+    summary: "view-ore-catalog рендерит сетку OreCard из data-ore-catalog, без фильтров и поиска."
+  - id: view-reactors-catalog-opens-detail-on-click
+    file: view-reactors-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке реактора открывает EquipmentDetail."
+  - id: view-reactors-catalog-renders-cards-grid
+    file: view-reactors-catalog-renders-cards-grid.yml
+    summary: "view-reactors-catalog фильтрует по subtype='generator' и рендерит сетку EquipmentCard."
+  - id: view-robots-catalog-opens-mech-detail-on-click
+    file: view-robots-catalog-opens-mech-detail-on-click.yml
+    summary: "Клик по карточке меха открывает детализацию (RobotDetail)."
+  - id: view-robots-catalog-renders-cards-grid
+    file: view-robots-catalog-renders-cards-grid.yml
+    summary: "view-robots-catalog рендерит сетку RobotCard из data-robots-catalog."
+  - id: view-shields-catalog-opens-detail-on-click
+    file: view-shields-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке энергощита открывает EquipmentDetail."
+  - id: view-shields-catalog-renders-cards-grid
+    file: view-shields-catalog-renders-cards-grid.yml
+    summary: "view-shields-catalog фильтрует по subtype='shield' и рендерит сетку EquipmentCard."
+  - id: view-skills-catalog-opens-detail-on-click
+    file: view-skills-catalog-opens-detail-on-click.yml
+    summary: "Клик по карточке навыка открывает детализацию (SkillDetail)."
+  - id: view-skills-catalog-renders-cards-grid
+    file: view-skills-catalog-renders-cards-grid.yml
+    summary: "view-skills-catalog рендерит сетку SkillCard, без фильтров и поиска."
+  - id: view-todo-list-renders-sections-by-priority
+    file: view-todo-list-renders-sections-by-priority.yml
+    summary: "TodoPage рендерит 4 секции по priority (пустые скрываются) + кнопку «Предложить задачу» → внешняя ссылка на Google Sheets в новой вкладке."
+  - id: view-weapons-catalog-opens-weapon-detail-on-click
+    file: view-weapons-catalog-opens-weapon-detail-on-click.yml
+    summary: "Клик по карточке оружия открывает детализацию (WeaponDetail)."
+  - id: view-weapons-catalog-renders-cards-grid
+    file: view-weapons-catalog-renders-cards-grid.yml
+    summary: "view-weapons-catalog рендерит сетку WeaponCard из data-weapons-catalog (без фильтров на первый заход)."

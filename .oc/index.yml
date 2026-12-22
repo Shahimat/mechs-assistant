@@ -1,0 +1,30 @@
+# Карта проекта mechs-assistant: путь и однострочное пояснение, без фактов.
+# Обновляется в том же изменении, что создаёт, переименовывает или удаляет
+# структуру, manual или цель.
+
+data:
+  - key: components
+    path: .oc/data/components/index.yaml
+    summary: Спецификации компонентов системы — представления, источники данных, парсеры, сквозные механики.
+  - key: behaviors
+    path: .oc/data/behaviors/index.yaml
+    summary: Проверяемые утверждения о поведении компонентов с признаком verified.
+  - key: repo-map
+    path: .oc/data/repo-map/index.yaml
+    summary: Карта репозитория — части монорепо, точки входа, алиасы путей.
+
+manuals:
+  - path: .oc/manuals/setup-google-sheets.md
+    summary: Настройка Google Cloud Service Account, Sheets API и JSON-ключа локально и в GitHub Secrets.
+  - path: .oc/manuals/setup-github-workflow.md
+    summary: Настройка публичности репо, Collaborators, GitHub Pages и workflow-ручек синка и деплоя.
+  - path: .oc/manuals/setup-tauri-updater-signing.md
+    summary: Одноразовая генерация ключевой пары для подписи Tauri auto-updater приложения COP.
+  - path: .oc/manuals/design-clan-warehouse-schema.md
+    summary: Учебная задача — спроектировать реляционную схему БД кланового склада.
+  - path: .oc/manuals/edit-game-theme.md
+    summary: "Правка темы игры руками — что и как менять в файле styles.xml: секции, параметры, форматы значений, откат."
+
+goals:
+  - path: .oc/goals/goals.yaml
+    summary: Живая очередь, только по запросу работы или статуса

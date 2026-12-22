@@ -1,0 +1,46 @@
+id: view-blueprints-catalog-opens-detail-on-click
+namespace: ui
+entities: [view-blueprints-catalog]
+title: Клик по карточке в view-blueprints-catalog открывает детализацию (BlueprintDetail)
+
+scenarios:
+  - given: сетка отрисована
+    when: пользователь кликает по карточке (не по звёздочке)
+    then: |
+      URL получает `?open=<key>` (push через `useDeepLinkOpen.openInUrl`),
+      открывается `BlueprintDetail` — MUI Dialog с полным рецептом:
+        - «Производит» — value-row с именем цели (lookup по
+          producesCatalog/producesKey из crossCatalogLookup); если
+          producesCatalog не заполнен, показывается сырой producesKey.
+        - «Ингредиенты» — мини-карточки `IngredientMiniCard`: иконка цели
+          сверху, `×N` снизу, tooltip = имя, клик — навигация в
+          соответствующий каталог через `catalogPathFor(catalog, key)`.
+        - «Требования» — chip'ы «Навык специалист: N», «Боны: N»,
+          «Реглы: N» (только те, что заполнены).
+        - «О чертеже» — Прочность, Цена продажи, Описание.
+
+  - given: BlueprintDetail открыт
+    when: пользователь закрывает его (крестик / Esc / клик по фону)
+    then: |
+      Dialog закрывается, `clearOpen()` стирает `?open=` из URL (replace).
+
+  - given: BlueprintDetail открыт после перехода из другого каталога
+    when: пользователь нажимает «Назад» в браузере
+    then: |
+      URL откатывается к предыдущему `?open=<key>` (или на пустой URL);
+      `useDeepLinkOpen` синхронно закрывает или переоткрывает Dialog
+      через `onClose` / `onOpen`.
+
+  - given: клик по звёздочке избранного внутри карточки
+    when: обработчик `e.stopPropagation()`
+    then: |
+      детализация НЕ открывается, срабатывает только
+      `other-favorites-toggle-on-star-click`.
+
+verified: true
+verified_at: "2026-07-14"
+verified_note: |
+  Реализация: `BlueprintDetail.tsx` + подключение `useDeepLinkOpen` в
+  `BlueprintsCatalog.tsx`. Ингредиенты — через shared
+  `IngredientMiniCard` из `apps/web/src/components/catalog/`. Deep-link
+  протестирован через full build.

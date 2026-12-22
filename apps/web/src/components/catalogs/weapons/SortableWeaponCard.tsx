@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { WeaponCard } from './WeaponCard';
-import type { Weapon } from '@/types/weapon';
+import type { Weapon } from '@mechs/shared';
 import { SortableWrapper } from './SortableWeaponCard.styles';
 
 interface SortableWeaponCardProps {

@@ -2,7 +2,9 @@ import { zipSync, strToU8 } from 'fflate';
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
 import type { CapturedWindow, Recognized } from '@/types';
-import type { GridConfig, InventoryCorner } from './recognize';
+import type { InventoryCorner } from './recognize';
+import type { Sector } from '@/automation/types';
+import { sectorCells } from './gridCells';
 import { drawAnnotatedCapture, loadImageFromBase64 } from '@/utils/annotateCanvas';
 
 /**
@@ -10,7 +12,7 @@ import { drawAnnotatedCapture, loadImageFromBase64 } from '@/utils/annotateCanva
  * отправки агенту одним файлом (без скроллинга и множественных скринов).
  *
  * Содержимое ZIP:
- *   - meta.json         — параметры сессии (title, dims, corner, grid, recognized[])
+ *   - meta.json         — параметры сессии (title, dims, corner, sector, recognized[])
  *   - screenshot-raw.png — оригинальный PNG окна из Rust capture_window
  *   - screenshot-annotated.png — тот же скрин + красный контур угла +
  *                                жёлтая сетка ячеек с номерами
@@ -22,7 +24,7 @@ import { drawAnnotatedCapture, loadImageFromBase64 } from '@/utils/annotateCanva
 export interface DiagnosticState {
   captured: CapturedWindow | null;
   corner: InventoryCorner | null;
-  grid: GridConfig;
+  sector: Sector;
   recognized: Recognized[];
   seriesPageCount: number;
   /** Собирается через глобальный перехват console.warn/error в App.tsx. */
@@ -75,7 +77,7 @@ export async function buildDiagnosticZip(state: DiagnosticState): Promise<Uint8A
         }
       : null,
     corner: state.corner,
-    grid: state.grid,
+    sector: state.sector,
     recognized: state.recognized.map((r) => ({
       item_key: r.item_key,
       catalog: r.catalog,
@@ -95,45 +97,31 @@ export async function buildDiagnosticZip(state: DiagnosticState): Promise<Uint8A
     const img = await loadImageFromBase64(state.captured.png_base64);
 
     const annotated = document.createElement('canvas');
-    drawAnnotatedCapture(annotated, img, state.corner, state.grid);
+    drawAnnotatedCapture(annotated, img, state.corner, state.sector);
     files['screenshot-annotated.png'] = await canvasToPngBytes(annotated);
 
-    // Cell crops — только если рамка нашлась (без неё координаты не
-    // имеют смысла). Кроп по тем же правилам, что в `recognizePage`:
-    // верхние 75% высоты ячейки = иконка (pHash), нижние 25% = цифра (OCR).
-    if (state.corner) {
-      const source = document.createElement('canvas');
-      source.width = img.naturalWidth;
-      source.height = img.naturalHeight;
-      source.getContext('2d')!.drawImage(img, 0, 0);
+    // Cell crops из grid-сектора (нормализованные координаты, не зависят от
+    // угла). Кроп по тем же правилам, что в `recognizePage`: верхние 75%
+    // высоты ячейки = иконка (pHash), нижние 25% = цифра (OCR).
+    const source = document.createElement('canvas');
+    source.width = img.naturalWidth;
+    source.height = img.naturalHeight;
+    source.getContext('2d')!.drawImage(img, 0, 0);
 
-      const iconH = Math.round(state.grid.cell_size * 0.75);
-      const countH = state.grid.cell_size - iconH;
-      const startX = state.corner.x + state.grid.offset_x;
-      const startY = state.corner.y + state.grid.offset_y;
+    for (const cell of sectorCells(state.sector, source.width, source.height)) {
+      const cellX = Math.round(cell.x);
+      const cellY = Math.round(cell.y);
+      const cellW = Math.round(cell.w);
+      const cellH = Math.round(cell.h);
+      if (cellW <= 0 || cellH <= 0) continue;
+      if (cellX + cellW > source.width || cellY + cellH > source.height) continue;
 
-      for (let row = 0; row < state.grid.rows; row++) {
-        for (let col = 0; col < state.grid.cols; col++) {
-          const cellX = startX + col * state.grid.cell_size;
-          const cellY = startY + row * state.grid.cell_size;
-          if (
-            cellX + state.grid.cell_size > source.width ||
-            cellY + state.grid.cell_size > source.height
-          ) {
-            continue;
-          }
-          const iconCanvas = cropToCanvas(source, cellX, cellY, state.grid.cell_size, iconH);
-          const countCanvas = cropToCanvas(
-            source,
-            cellX,
-            cellY + iconH,
-            state.grid.cell_size,
-            countH
-          );
-          files[`cells/${row}-${col}-icon.png`] = await canvasToPngBytes(iconCanvas);
-          files[`cells/${row}-${col}-count.png`] = await canvasToPngBytes(countCanvas);
-        }
-      }
+      const iconH = Math.round(cellH * 0.75);
+      const countH = cellH - iconH;
+      const iconCanvas = cropToCanvas(source, cellX, cellY, cellW, iconH);
+      const countCanvas = cropToCanvas(source, cellX, cellY + iconH, cellW, countH);
+      files[`cells/${cell.row}-${cell.col}-icon.png`] = await canvasToPngBytes(iconCanvas);
+      files[`cells/${cell.row}-${cell.col}-count.png`] = await canvasToPngBytes(countCanvas);
     }
   }
 

@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { BlueprintCard } from './BlueprintCard';
-import type { Blueprint } from '@/types/blueprint';
+import type { Blueprint } from '@mechs/shared';
 import { SortableWrapper } from './SortableBlueprintCard.styles';
 
 interface SortableBlueprintCardProps {

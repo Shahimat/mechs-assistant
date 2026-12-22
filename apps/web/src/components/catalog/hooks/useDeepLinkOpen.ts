@@ -13,7 +13,7 @@ import { useSearchParams } from 'react-router-dom';
  *     триггерит `onClose` — Dialog закрывается синхронно с URL.
  */
 export function useDeepLinkOpen<T>(
-  items: T[],
+  items: readonly T[],
   getKey: (t: T) => string,
   onOpen: (t: T) => void,
   onClose?: () => void

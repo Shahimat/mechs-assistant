@@ -52,6 +52,9 @@ export default defineConfig({
       },
       { test: /\.css$/, type: 'css' },
       { test: /\.json$/, type: 'json' },
+      // YAML-конфиги cop-automation импортятся как raw-строка: тот же файл —
+      // и бандл-фолбэк, и источник для raw.githubusercontent.com.
+      { test: /\.ya?ml$/, type: 'asset/source' },
       { test: /\.(webp|png|jpe?g|svg|gif)$/, type: 'asset/resource' },
     ],
   },
@@ -59,6 +62,15 @@ export default defineConfig({
     new HtmlWebpackPlugin({ template: './index.html', inject: true }),
     new rspack.DefinePlugin({
       'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
+    }),
+    new rspack.CopyRspackPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, '../../packages/shared/data/icons'),
+          to: 'data/icons',
+          noErrorOnMissing: true,
+        },
+      ],
     }),
     ...(isDev ? [new ReactRefreshPlugin(), new rspack.ProgressPlugin({})] : []),
   ],

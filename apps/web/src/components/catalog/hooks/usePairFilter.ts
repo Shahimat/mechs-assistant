@@ -76,7 +76,7 @@ export function usePairFilter<T extends string>(pairs: FilterPair<T>[]) {
     (values: T[] | undefined) => {
       if (!isActive) return true;
       if (!values || values.length === 0) return false;
-      return values.some((v) => (activeValues as string[]).includes(v));
+      return values.some((v) => activeValues.includes(v));
     },
     [activeValues, isActive]
   );

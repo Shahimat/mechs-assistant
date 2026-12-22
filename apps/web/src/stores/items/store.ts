@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Item } from '@/types/item';
-import itemsData from '@build/data/items.json';
+import { items as itemsData, type Item } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface ItemsState {
-  items: Item[];
+  items: readonly Item[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -35,7 +34,7 @@ export const useItemsStore = create<ItemsState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            items: itemsData as Item[],
+            items: itemsData,
             isLoading: false,
             error: null,
           });

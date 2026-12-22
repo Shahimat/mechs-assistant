@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Часть репозитория mechs-assistant",
+  "description": "Карта репозитория: из каких частей состоит монорепо, где их точки входа и какие алиасы путей действуют.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "path", "summary", "entry_points"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Имя части репозитория. Совпадает с именем файла без .yml."
+    },
+    "path": {
+      "type": "string",
+      "description": "Путь к части относительно корня репозитория."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Назначение части одной строкой."
+    },
+    "entry_points": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Точки входа: роль → путь относительно корня репозитория."
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Алиасы импортов: префикс → путь относительно корня репозитория; задаются в rspack.config.js и tsconfig.json части."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Что важно знать о части и не является правилом работы (правила — в skills)."
+    }
+  }
+}

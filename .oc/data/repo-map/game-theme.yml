@@ -1,0 +1,37 @@
+id: game-theme
+path: MechsEarth/theme-editor/styles.xml
+summary: Файл темы игры — цвета, шрифты и спрайты интерфейса; правится руками или панелью «Редактор темы» (F8).
+entry_points:
+  styles: MechsEarth/theme-editor/styles.xml
+  base_catalog: MechsEarth/game/ui/theme/compat/play-20261210.xml
+  base_palette: MechsEarth/game/ui/theme/play/scheme.json
+  ui_resources: MechsEarth/game/ui/ui.xml
+  ui_strings: MechsEarth/game/ui/localization/ru.xml
+  manual: .oc/manuals/edit-game-theme.md
+notes: |
+  Снимок `<Styles SnapshotFormat="1">`: секции `Buttons`, `Images`,
+  `Texts`, `TextFields`, `Windows`, `Progress` — стили виджетов по имени
+  (`play.*` — новый интерфейс, без префикса — старый со спрайтами по
+  номерам); `PaletteData` — JSON токенов, `SavedBase` — экранированная
+  копия базовой темы для сброса. Атрибут с суффиксом `Ref` ссылается на
+  токен (`ColorARGBRef="chrome.rank"`), без суффикса — literal
+  (`ColorARGB="255 202 231 236"`).
+
+  Токены: `color` — `components` (sRGB, доли 0..1) и `alpha`, либо ссылка
+  `{a.b}`; производные цвета несут `$extensions.mechearth.mix` (смешение
+  с `contrast` или другим токеном); `mechearth.fontSet` — имя набора
+  шрифтов; `mechearth.sprite` — массив `Idx` из `game/ui/ui.xml`.
+  Базовая тема — каталог `compat/play-<date>.xml` с палитрой `scheme.json`;
+  `ui.xml` связывает спрайты с токенами (`Resource … ColorARGBRef`).
+
+  Проверено 2026-12-21 чтением файлов: звезда ранга над мехом —
+  `ui/robot-head/rank-star-circle` (Idx 108) → токен `chrome.rank`,
+  дефолт `#E8C882`; `$description` в `styles.xml` записан двойным
+  кодированием (в `scheme.json` целые). Панель «Редактор темы (F8)» —
+  строки `quick_theme_*` в локализации: «Мои темы», «Применить», «Сбросить
+  правки темы», «Сохранить итоговый вид в XML? … личные правки этого файла
+  будут сброшены», сообщения о резервной копии темы.
+
+  Unknown (по строкам интерфейса, игрой не проверялось): момент загрузки
+  файла игрой и перезапись ручных правок при сохранении из панели.
+  Что и как менять — manual `edit-game-theme`.

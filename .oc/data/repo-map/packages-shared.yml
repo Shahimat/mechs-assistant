@@ -1,0 +1,22 @@
+id: packages-shared
+path: packages/shared/
+summary: "Общий слой @mechs/shared — владелец data-слоя: исходные каталоги, иконки, рукописные типы и коммиченный merged-слой."
+entry_points:
+  package: packages/shared/package.json
+  exports: packages/shared/src/index.ts
+  types: packages/shared/src/types/
+  generated: packages/shared/src/generated/
+  parsed: packages/shared/data/
+  overrides: packages/shared/data/overrides/
+  icons: packages/shared/data/icons/
+notes: |
+  `data/*.json` — parsed-выгрузки из вики, `data/overrides/*.yml` — авто-кэш
+  overlay из Google Sheets, `data/icons/` — иконки сущностей. Рукописные типы
+  в `src/types/` — единственный контракт формы merged-данных.
+
+  Модули `src/generated/*.ts` эмитит корневой `build:data` (см. часть
+  scripts-root) в виде `export const <slug> = [...] as const satisfies
+  readonly T[]`; `tsc` пакета роняет сборку при рассинхроне данных и типа.
+  Оба приложения потребляют данные и типы через пакет `@mechs/shared`.
+
+  Исходники парсинга вики — `raw-data/` в корне репозитория (gitignored).

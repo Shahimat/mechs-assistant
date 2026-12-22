@@ -5,3 +5,11 @@ coverage
 .rspack
 *.min.js
 *.min.css
+
+# Skills поставляются по SHA и сверяются побайтово — форматирование запрещено
+.agents
+skills-lock.json
+.oc/data
+
+# Локальная junction на папку игры — файлы клиента не форматируем
+MechsEarth

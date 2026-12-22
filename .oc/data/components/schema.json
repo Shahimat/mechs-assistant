@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Компонент системы mechs-assistant",
+  "description": "Спецификация одного компонента: представления, оболочки, источника данных, парсера или сквозной механики.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "namespace", "description"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(view|layout|other|parser|data)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Идентификатор компонента: префикс типа (view — представление UI, layout — оболочка, parser — парсер внешнего источника, data — представление данных, other — сквозная механика), затем kebab-case имя. Совпадает с именем файла без .yml. Префикс other — временный контейнер: когда в нём накопится три и более компонента нового типа, заводится отдельный префикс и компоненты переносятся пачкой."
+    },
+    "namespace": {
+      "type": "string",
+      "enum": ["catalog", "ui", "comparison", "persistence", "cop"],
+      "description": "Область проекта, к которой относится компонент; один из namespaces в .oc/project.yml."
+    },
+    "version": {
+      "type": "string",
+      "description": "Версия спецификации компонента, проставленная при создании записи (например, 1.x)."
+    },
+    "description": {
+      "type": "string",
+      "description": "Что это, как устроено и с чем связано; текущее состояние компонента."
+    },
+    "source_files": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Файлы и каталоги компонента: роль (page, view, card, types, parser и т. п.) → путь в репозитории."
+    },
+    "features_enabled": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Включённые возможности компонента (kebab-case имена фич)."
+    },
+    "features_disabled": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Отключённые или снятые возможности компонента."
+    },
+    "manuals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Ручные процедуры из .oc/manuals/, относящиеся к компоненту."
+    },
+    "behaviors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Идентификаторы записей структуры behaviors, которые проверяют компонент."
+    },
+    "verified_note": {
+      "type": "string",
+      "description": "Состояние реализации по спецификации: что уже сделано, сколько записей получено и чем это подтверждено."
+    },
+    "wiki_source": {
+      "type": "object",
+      "description": "Источник данных в вики: идентификаторы страниц (page_ids, root_page_id, root_page_ids), раздел (section), способ получения (data_flow) и структура страниц."
+    },
+    "schema": {
+      "type": "object",
+      "description": "Поля записи каталога: списки ключевых полей (<каталог>_key_fields), обязательные и необязательные поля характеристик (stats_fields) и другие списки полей."
+    },
+    "wiki_source_map": {
+      "type": "object",
+      "description": "Соответствие «компонент данных → идентификаторы страниц вики», которое обходит парсер вики."
+    },
+    "sheets_source_map": {
+      "type": "object",
+      "description": "Соответствие «лист Google Sheets → компонент данных» для синка overlay."
+    },
+    "sheet": {
+      "type": "object",
+      "description": "Устройство листа Google Sheets: переменная окружения с идентификатором таблицы, имя листа, колонки с описаниями и списками выбора."
+    },
+    "api_shape": {
+      "type": "object",
+      "description": "Публичный API набора примитивов: сигнатуры компонентов и hook'ов."
+    },
+    "state": {
+      "type": "object",
+      "description": "Ключи состояния компонента и действия, которые его меняют."
+    },
+    "persistence": {
+      "type": "object",
+      "description": "Персистируется ли состояние компонента и какой компонент это обеспечивает."
+    },
+    "ui_behavior": {
+      "type": "object",
+      "description": "Визуальное поведение компонента в интерфейсе."
+    },
+    "config": {
+      "type": "object",
+      "description": "Параметры хранилища: имя базы, версия, имя хранилища, персистируемые ключи."
+    },
+    "state_flags": {
+      "type": "object",
+      "description": "Служебные флаги состояния и их смысл."
+    },
+    "fallbacks": {
+      "type": "object",
+      "description": "Поведение при ошибках: что логируется и что видит интерфейс."
+    },
+    "manuals_extra": {
+      "type": "string",
+      "description": "Дополнительные сведения об интерфейсе компонента, не вошедшие в description."
+    }
+  }
+}

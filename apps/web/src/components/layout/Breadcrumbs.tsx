@@ -6,8 +6,13 @@ import { NavigateNext } from '@mui/icons-material';
 type CrumbHandle = { crumb: string };
 
 function hasCrumbHandle(m: UIMatch): m is UIMatch<unknown, CrumbHandle> {
-  const handle = m.handle as { crumb?: unknown } | null | undefined;
-  return typeof handle === 'object' && handle !== null && typeof handle.crumb === 'string';
+  const handle = m.handle;
+  return (
+    typeof handle === 'object' &&
+    handle !== null &&
+    'crumb' in handle &&
+    typeof handle.crumb === 'string'
+  );
 }
 
 export function Breadcrumbs() {

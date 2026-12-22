@@ -1,0 +1,25 @@
+key: repo-map
+title: "Карта репозитория"
+summary: "Из каких частей состоит монорепо mechs-assistant, где их точки входа и какие алиасы путей действуют."
+records:
+  - id: apps-web
+    file: apps-web.yml
+    summary: "Публичный WEB-справочник (SPA): bootstrap, роутер, примитивы каталога, сторы, утилиты, алиасы."
+  - id: apps-cop
+    file: apps-cop.yml
+    summary: "Десктоп-клиент клана (COP) на Tauri: Rust-мост, фронтенд, phash-индекс, алиасы."
+  - id: packages-shared
+    file: packages-shared.yml
+    summary: "Общий слой @mechs/shared: исходные данные, overlay, иконки, типы, generated-модули."
+  - id: scripts-root
+    file: scripts-root.yml
+    summary: "Data-pipeline в корне репо: конфиг каталогов, парсеры вики и Sheets, merger, настройка листов."
+  - id: assets
+    file: assets.yml
+    summary: "Изображения: исходники assets/raw, готовые webp приложений, публичные файлы web."
+  - id: game-folder
+    file: game-folder.yml
+    summary: "Локальная junction MechsEarth/ на папку установленной игры (npm run setup:game): чтение файлов игры из корня репо, в git не попадает."
+  - id: game-theme
+    file: game-theme.yml
+    summary: "Файл темы игры MechsEarth/theme-editor/styles.xml: структура, типы токенов, базовая тема, проверенные факты; что и как менять — manual edit-game-theme."

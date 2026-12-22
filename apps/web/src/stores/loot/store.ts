@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Loot } from '@/types/loot';
-import lootData from '@build/data/loot.json';
+import { loot as lootData, type Loot } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface LootState {
-  loot: Loot[];
+  loot: readonly Loot[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -34,7 +33,7 @@ export const useLootStore = create<LootState>()(
         set({ isLoading: true, error: null });
         try {
           set({
-            loot: lootData as Loot[],
+            loot: lootData,
             isLoading: false,
             error: null,
           });

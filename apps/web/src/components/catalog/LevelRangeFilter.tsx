@@ -21,8 +21,12 @@ function LevelRangeFilterInner({ min, max, applied, onCommit }: LevelRangeFilter
       <LevelSliderWrap>
         <Slider
           value={local}
-          onChange={(_, val) => setLocal(val as [number, number])}
-          onChangeCommitted={(_, val) => onCommit(val as [number, number])}
+          onChange={(_, val) => {
+            if (Array.isArray(val)) setLocal([val[0], val[1]]);
+          }}
+          onChangeCommitted={(_, val) => {
+            if (Array.isArray(val)) onCommit([val[0], val[1]]);
+          }}
           min={min}
           max={max}
           size="small"

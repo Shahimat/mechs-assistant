@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { ComponentCard } from './ComponentCard';
-import type { Component } from '@/types/component';
+import type { Component } from '@mechs/shared';
 import { SortableWrapper } from './SortableComponentCard.styles';
 
 interface SortableComponentCardProps {

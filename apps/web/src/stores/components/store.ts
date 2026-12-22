@@ -1,12 +1,11 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import type { StoreApi } from 'zustand';
-import type { Component } from '@/types/component';
-import componentsData from '@build/data/components.json';
+import { components as componentsData, type Component } from '@mechs/shared';
 import { indexedDBMiddleware } from '@/stores/indexedDBMiddleware';
 
 interface ComponentsState {
-  components: Component[];
+  components: readonly Component[];
   favorites: string[];
   _persistHydrated: boolean;
   isLoading: boolean;
@@ -35,7 +34,7 @@ export const useComponentsStore = create<ComponentsState>()(
           set({ isLoading: true, error: null });
           try {
             set({
-              components: componentsData as Component[],
+              components: componentsData,
               isLoading: false,
               error: null,
             });

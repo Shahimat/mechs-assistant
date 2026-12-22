@@ -5,7 +5,7 @@ export default {
   testMatch: ['**/__tests__/**/*.ts?(x)', '**/?(*.)+(spec|test).ts?(x)'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
-    '^@build/(.*)$': '<rootDir>/../../.build/$1',
+    '^@mechs/shared$': '<rootDir>/../../packages/shared/src/index.ts',
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy',
     '\\.(webp|png|jpe?g|gif|svg)$': '<rootDir>/src/__mocks__/fileMock.cjs',
   },

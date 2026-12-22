@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, CircularProgress } from '@mui/material';
 import { useItemsStore } from '@/stores/items/store';
-import type { Item } from '@/types/item';
+import type { Item } from '@mechs/shared';
 import { CatalogHeader } from '@/components/catalog/CatalogHeader';
 import { CatalogSection } from '@/components/catalog/CatalogSection';
 import { CatalogGrid } from '@/components/catalog/CatalogGrid';

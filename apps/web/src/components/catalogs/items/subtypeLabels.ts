@@ -1,5 +1,5 @@
 import type { FilterPair } from '@/components/catalog/hooks/usePairFilter';
-import type { Item, ItemSubtype } from '@/types/item';
+import type { Item, ItemSubtype } from '@mechs/shared';
 
 /** Русские подписи для subtype — используются как в chip'е карточки,
  *  так и в лейблах капсул PairToggleGroup. */
@@ -23,8 +23,12 @@ const SUBTYPE_PAIRS: FilterPair<string>[] = [
   { key: 'upgrade', label: 'Апгрейды', values: ['upgrade'] },
 ];
 
+const SUBTYPE_LABEL_LOOKUP: Record<string, string> = Object.fromEntries(
+  Object.entries(SUBTYPE_LABELS)
+);
+
 function labelFor(subtype: string): string {
-  return SUBTYPE_LABELS[subtype as ItemSubtype] ?? subtype;
+  return SUBTYPE_LABEL_LOOKUP[subtype] ?? subtype;
 }
 
 /** Пары с русскими подписями для UI (капсулы показывают SUBTYPE_LABELS). */
