@@ -4,6 +4,7 @@ summary: Общий data-pipeline репозитория — конфиг кат
 entry_points:
   catalogs_config: scripts/catalogs.config.ts
   build_data: scripts/build-data/index.ts
+  build_manuals: scripts/build-manuals/
   parser_wiki: scripts/parser-wiki/
   parser_wiki_lib: scripts/parser-wiki/lib/
   parser_wiki_resolvers: scripts/parser-wiki/resolvers/
@@ -25,5 +26,5 @@ notes: |
   `parser-wiki/resolvers/` — 10 резолверов и диспетчер `index.ts`.
 
   В `scripts/**` нет alias-инфраструктуры путей. Скрипты запускаются
-  корневыми командами `package.json` (`build:data`, `sync:sheets`,
+  корневыми командами `package.json` (`build:data`, `build:manuals`, `sync:sheets`,
   `sync:wiki`, `setup:sheets`, `setup:todo`, `setup:game`, `convert:webp`).

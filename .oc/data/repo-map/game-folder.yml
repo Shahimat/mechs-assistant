@@ -17,6 +17,7 @@ notes: |
   не попадает (`.gitignore`), eslint и prettier её исключили.
 
   В папке лежат `bin/` (билды `v<A-B-C-BUILD>`), `Data/`, `game/`,
-  `theme-editor/`, `UserDefault.xml` и его бэкап. Конфиг содержит
+  `theme-editor/` (файл темы интерфейса — запись `game-theme`),
+  `UserDefault.xml` и его бэкап. Конфиг содержит
   регданные (email, лицензионный ключ) — правило работы с папкой в
   `AGENTS.md`.

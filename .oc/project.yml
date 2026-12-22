@@ -14,7 +14,7 @@ external:
   upgrade_calculator: https://new.mechs.su/help/upgrade-robots # референс онлайн-калькулятора прокачки для цели calculator
   mechs_earth_system: https://github.com/MechsEarth/System # community-база знаний ЕСИ, возможный вторичный источник
   overlay_spreadsheet: Google Sheets — ID таблицы в env MECHS_OVERLAY_SPREADSHEET_ID и GID листа todo; URL в git не хранится (см. .env.local.example)
-  game_client: папка установленного клиента игры — дефолт %LOCALAPPDATA%\MechsEarth; в репозитории доступна через локальную junction MechsEarth/ (npm run setup:game), см. repo-map game-folder
+  game_client: папка установленного клиента игры — дефолт %LOCALAPPDATA%\MechsEarth; в репозитории доступна через локальную junction MechsEarth/ (npm run setup:game), см. repo-map game-folder; тема интерфейса — theme-editor/styles.xml (repo-map game-theme, manual edit-game-theme)
 product:
   audience: Микро-сообщество игры Мехи.Земля — порядка 5 человек, потенциально до 300; приоритет — личное использование автора и узкий круг команды.
   positioning: Ассистент решений для игроков и кланов (калькулятор прокачки, боевой калькулятор, учёт клановых ресурсов), не «энциклопедия характеристик»; развивается по целям из .oc/goals/.

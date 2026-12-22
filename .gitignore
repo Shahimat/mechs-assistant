@@ -51,3 +51,7 @@ raw-data/
 # Локальная junction на папку установленной игры (`npm run setup:game`):
 # клиент и его конфиг с регданными в репозиторий не попадают.
 /MechsEarth
+
+# PDF-версии мануалов (`npm run build:manuals`) — производный артефакт,
+# исходник один: Markdown в .oc/manuals/.
+.build/manuals/

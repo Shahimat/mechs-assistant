@@ -20,3 +20,6 @@ records:
   - id: game-folder
     file: game-folder.yml
     summary: "Локальная junction MechsEarth/ на папку установленной игры (npm run setup:game): чтение файлов игры из корня репо, в git не попадает."
+  - id: game-theme
+    file: game-theme.yml
+    summary: "Файл темы игры MechsEarth/theme-editor/styles.xml: структура, типы токенов, базовая тема, проверенные факты; что и как менять — manual edit-game-theme."

@@ -55,4 +55,5 @@ npm run lint     # eslint
 Документация проекта открыта и лежит в репозитории: точка входа для агента —
 `AGENTS.md`, карта проекта — `.oc/index.yml`. Мануалы для нетривиальных
 процедур — в `.oc/manuals/` (`setup-google-sheets.md`,
-`setup-github-workflow.md`, `setup-tauri-updater-signing.md`).
+`setup-github-workflow.md`, `setup-tauri-updater-signing.md`). PDF-версии мануалов
+собираются в `.build/manuals/` командой `npm run build:manuals`.

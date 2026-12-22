@@ -22,6 +22,8 @@ manuals:
     summary: Одноразовая генерация ключевой пары для подписи Tauri auto-updater приложения COP.
   - path: .oc/manuals/design-clan-warehouse-schema.md
     summary: Учебная задача — спроектировать реляционную схему БД кланового склада.
+  - path: .oc/manuals/edit-game-theme.md
+    summary: "Правка темы игры руками — что и как менять в файле styles.xml: секции, параметры, форматы значений, откат."
 
 goals:
   - path: .oc/goals/goals.yaml
